@@ -1,0 +1,93 @@
+experiment:
+  name: "exp11_bf16_smoke"
+  rounds: 1
+  seed: 42
+  dropout_mode: "docker"
+
+clients:
+  count: 10
+  profiles:
+    - {id: 0, profile: "strong", mem_limit_mb: 2560, cpu_cores: 1.0, data_fraction: 0.0}
+    - {id: 1, profile: "strong", mem_limit_mb: 2560, cpu_cores: 1.0, data_fraction: 0.0}
+    - {id: 2, profile: "medium", mem_limit_mb: 1536, cpu_cores: 0.75, data_fraction: 0.0}
+    - {id: 3, profile: "medium", mem_limit_mb: 1536, cpu_cores: 0.75, data_fraction: 0.0}
+    - {id: 4, profile: "medium", mem_limit_mb: 1536, cpu_cores: 0.75, data_fraction: 0.0}
+    - {id: 5, profile: "medium", mem_limit_mb: 1536, cpu_cores: 0.75, data_fraction: 0.0}
+    - {id: 6, profile: "weak", mem_limit_mb: 1024, cpu_cores: 0.75, data_fraction: 0.0}
+    - {id: 7, profile: "weak", mem_limit_mb: 1024, cpu_cores: 0.75, data_fraction: 0.0}
+    - {id: 8, profile: "weak", mem_limit_mb: 1024, cpu_cores: 0.75, data_fraction: 0.0}
+    - {id: 9, profile: "extreme_weak", mem_limit_mb: 768, cpu_cores: 0.25, data_fraction: 0.0}
+
+data:
+  dataset: "cifar10"
+  partition: "iid"
+  dirichlet_alpha: 0.1
+  reduced_fraction: 0.02
+  use_32: true
+  eval_fraction: 0.10
+  max_eval_samples_per_client: 100
+
+quantization:
+  mode: "adaptive"
+  fixed_bits: 32
+  lowp_dtype: "bf16"
+  int8_impl: "static"
+  int8_backend: "auto"
+  calibration_samples: 16
+  int8_postcheck_enabled: false
+  int8_postcheck_backend: "auto"
+  int8_postcheck_after_fit: false
+  int8_postcheck_probe_client_id: -1
+  int8_postcheck_probe_round: 0
+  int8_postcheck_eval_batches: 1
+  transport_mode: "delta"
+  transport_int8_scheme: "symm_per_tensor_v1"
+  transport_require_decode_success: true
+  adaptive_bf16_warmup_rounds: 1
+  transport_per_client:
+    0: "fp32"
+    1: "fp32"
+    2: "fp32"
+    3: "fp32"
+    4: "fp32"
+    5: "fp32"
+    6: "fp32"
+    7: "fp32"
+    8: "fp32"
+    9: "fp32"
+
+fl:
+  local_epochs: 1
+  batch_size: 8
+  per_profile_batch:
+    strong: 8
+    medium: 8
+    weak: 8
+    extreme_weak: 8
+  num_workers: 0
+  pin_memory: false
+  optimizer: "sgd"
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  freeze_features: false
+  min_clients_per_round: 2
+  aggregate_bn_buffers: false
+
+rl:
+  algorithm: "ppo"
+  total_timesteps: 1
+  n_steps: 2
+  batch_size: 2
+  gamma_discount: 0.99
+  reward_alpha: 1.0
+  reward_beta: 0.5
+  reward_gamma_var: 0.1
+  policy: "MlpPolicy"
+  checkpoint_dir: "outputs/checkpoints"
+  learning_rate: 0.0003
+
+logging:
+  level: "info"
+  metrics_dir: "outputs/exp11_bf16_smoke/metrics"
+  plots_dir: "outputs/exp11_bf16_smoke/plots"

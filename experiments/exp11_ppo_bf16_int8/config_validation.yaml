@@ -1,6 +1,6 @@
 experiment:
   name: "exp11_ppo_bf16_int8_val"
-  rounds: 3
+  rounds: 1
   seed: 42
   dropout_mode: "docker"
 
@@ -22,15 +22,15 @@ data:
   dataset: "cifar10"
   partition: "iid"
   dirichlet_alpha: 0.1
-  reduced_fraction: 0.2
-  use_32: false
+  reduced_fraction: 0.02
+  use_32: true
   eval_fraction: 0.10
-  max_eval_samples_per_client: 0
+  max_eval_samples_per_client: 100
 
 quantization:
   mode: "adaptive"
   fixed_bits: 32
-  lowp_dtype: "bf16"
+  lowp_dtype: "fp16"
   int8_impl: "static"
   int8_backend: "auto"
   calibration_samples: 64
@@ -43,7 +43,7 @@ quantization:
   transport_mode: "delta"
   transport_int8_scheme: "symm_per_tensor_v1"
   transport_require_decode_success: true
-  adaptive_bf16_warmup_rounds: 3
+  adaptive_bf16_warmup_rounds: 1
   transport_per_client:
     0: "fp32"
     1: "fp32"
@@ -57,7 +57,7 @@ quantization:
     9: "fp32"
 
 fl:
-  local_epochs: 2
+  local_epochs: 1
   batch_size: 8
   per_profile_batch:
     strong: 8
@@ -71,12 +71,12 @@ fl:
   momentum: 0.9
   weight_decay: 0.0001
   freeze_features: false
-  min_clients_per_round: 6
+  min_clients_per_round: 2
   aggregate_bn_buffers: false
 
 rl:
   algorithm: "ppo"
-  total_timesteps: 3
+  total_timesteps: 1
   n_steps: 2
   batch_size: 2
   gamma_discount: 0.99

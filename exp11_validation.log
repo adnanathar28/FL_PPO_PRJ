@@ -1,0 +1,300 @@
+nohup: ignoring input
+ Container fl_client_01_exp11val Recreate 
+ Container fl_client_00_exp11val Recreate 
+ Container fl_client_05_exp11val Recreate 
+ Container fl_client_02_exp11val Recreate 
+ Container fl_client_06_exp11val Recreate 
+ Container fl_client_07_exp11val Recreate 
+ Container fl_client_08_exp11val Recreate 
+ Container fl_client_04_exp11val Recreate 
+ Container fl_client_09_exp11val Recreate 
+ Container fl_client_03_exp11val Recreate 
+ Container fl_client_01_exp11val Recreated 
+ Container fl_client_07_exp11val Recreated 
+ Container fl_client_06_exp11val Recreated 
+ Container fl_client_04_exp11val Recreated 
+ Container fl_client_00_exp11val Recreated 
+ Container fl_client_08_exp11val Recreated 
+ Container fl_client_02_exp11val Recreated 
+ Container fl_client_09_exp11val Recreated 
+ Container fl_client_03_exp11val Recreated 
+ Container fl_client_05_exp11val Recreated 
+Attaching to fl_client_00_exp11val, fl_client_01_exp11val, fl_client_02_exp11val, fl_client_03_exp11val, fl_client_04_exp11val, fl_client_05_exp11val, fl_client_06_exp11val, fl_client_07_exp11val, fl_client_08_exp11val, fl_client_09_exp11val, fl_server_exp11val
+ Container fl_server_exp11val Starting 
+ Container fl_server_exp11val Started 
+ Container fl_client_02_exp11val Starting 
+ Container fl_client_07_exp11val Starting 
+ Container fl_client_08_exp11val Starting 
+ Container fl_client_05_exp11val Starting 
+ Container fl_client_00_exp11val Starting 
+ Container fl_client_06_exp11val Starting 
+ Container fl_client_04_exp11val Starting 
+ Container fl_client_01_exp11val Starting 
+ Container fl_client_03_exp11val Starting 
+ Container fl_client_09_exp11val Starting 
+ Container fl_client_02_exp11val Started 
+ Container fl_client_07_exp11val Started 
+ Container fl_client_01_exp11val Started 
+ Container fl_client_00_exp11val Started 
+ Container fl_client_05_exp11val Started 
+ Container fl_client_06_exp11val Started 
+ Container fl_client_09_exp11val Started 
+ Container fl_client_08_exp11val Started 
+ Container fl_client_03_exp11val Started 
+ Container fl_client_04_exp11val Started 
+fl_server_exp11val  | 17:42:48 [INFO] server_main: ============================================================
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   FL PPO Paper — Flower gRPC Server
+fl_server_exp11val  | 17:42:48 [INFO] server_main: ============================================================
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   Config      : experiments/exp11_ppo_bf16_int8/config_validation.yaml
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   Partition   : /data/partitions_10_iid_ppo_exp11.json
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   Port        : 8080
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   Outputs dir : /outputs/exp11_ppo_bf16_int8
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   Experiment  : exp11_ppo_bf16_int8_val
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   Rounds      : 1
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   Clients     : 10
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   Quant mode  : adaptive
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   Lowp dtype  : fp16
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   INT8 impl   : static
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   INT8 backend: auto
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   QAT scope   : full
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   Output dir  : /outputs/exp11_ppo_bf16_int8/metrics/run_20260627_174248
+fl_server_exp11val  | 17:42:48 [INFO] server_main:   Data root   : /data
+fl_server_exp11val  | Files already downloaded and verified
+fl_client_01_exp11val  | 17:42:48 [INFO] ============================================================
+fl_client_01_exp11val  | 17:42:48 [INFO]   FL PPO Paper — Flower gRPC Client (ID=1)
+fl_client_01_exp11val  | 17:42:48 [INFO] ============================================================
+fl_client_01_exp11val  | 17:42:48 [INFO]   Server      : server:8080
+fl_client_01_exp11val  | 17:42:48 [INFO]   Config      : experiments/exp11_ppo_bf16_int8/config_validation.yaml
+fl_client_01_exp11val  | 17:42:48 [INFO]   Partition   : /data/partitions_10_iid_ppo_exp11.json
+fl_client_01_exp11val  | 17:42:48 [INFO]   Data root   : /data
+fl_client_01_exp11val  | 17:42:48 [INFO]   Experiment  : exp11_ppo_bf16_int8_val
+fl_client_01_exp11val  | 17:42:48 [INFO]   Quant mode  : adaptive
+fl_client_01_exp11val  | 17:42:48 [INFO]   Lowp dtype  : fp16
+fl_client_01_exp11val  | 17:42:48 [INFO]   INT8 impl   : static
+fl_client_01_exp11val  | 17:42:48 [INFO]   INT8 backend: auto
+fl_client_01_exp11val  | 17:42:48 [INFO]   QAT scope   : full
+fl_client_01_exp11val  | 17:42:48 [INFO]   Train idx   : 100 samples
+fl_client_01_exp11val  | 17:42:48 [INFO]   Eval idx    : 1000 samples
+fl_client_01_exp11val  | 17:42:48 [INFO]   Profile     : strong (cpu=2.0, mem=2048MB)
+fl_client_01_exp11val  | 17:42:48 [INFO] [Client 1] Connecting to server:8080 (attempt 1/20) ...
+fl_client_00_exp11val  | 17:42:48 [INFO] ============================================================
+fl_client_00_exp11val  | 17:42:48 [INFO]   FL PPO Paper — Flower gRPC Client (ID=0)
+fl_client_00_exp11val  | 17:42:48 [INFO] ============================================================
+fl_client_00_exp11val  | 17:42:48 [INFO]   Server      : server:8080
+fl_client_00_exp11val  | 17:42:48 [INFO]   Config      : experiments/exp11_ppo_bf16_int8/config_validation.yaml
+fl_client_00_exp11val  | 17:42:48 [INFO]   Partition   : /data/partitions_10_iid_ppo_exp11.json
+fl_client_00_exp11val  | 17:42:48 [INFO]   Data root   : /data
+fl_client_00_exp11val  | 17:42:48 [INFO]   Experiment  : exp11_ppo_bf16_int8_val
+fl_client_00_exp11val  | 17:42:48 [INFO]   Quant mode  : adaptive
+fl_client_00_exp11val  | 17:42:48 [INFO]   Lowp dtype  : fp16
+fl_client_00_exp11val  | 17:42:48 [INFO]   INT8 impl   : static
+fl_client_00_exp11val  | 17:42:48 [INFO]   INT8 backend: auto
+fl_client_00_exp11val  | 17:42:48 [INFO]   QAT scope   : full
+fl_client_00_exp11val  | 17:42:48 [INFO]   Train idx   : 100 samples
+fl_client_00_exp11val  | 17:42:48 [INFO]   Eval idx    : 1000 samples
+fl_client_00_exp11val  | 17:42:48 [INFO]   Profile     : strong (cpu=2.0, mem=2048MB)
+fl_server_exp11val     | 17:42:49 [INFO] server_main:   Server test : 1000 samples
+fl_client_07_exp11val  | 17:42:49 [INFO] ============================================================
+fl_client_07_exp11val  | 17:42:49 [INFO]   FL PPO Paper — Flower gRPC Client (ID=7)
+fl_client_07_exp11val  | 17:42:49 [INFO] ============================================================
+fl_client_07_exp11val  | 17:42:49 [INFO]   Server      : server:8080
+fl_client_07_exp11val  | 17:42:49 [INFO]   Config      : experiments/exp11_ppo_bf16_int8/config_validation.yaml
+fl_client_07_exp11val  | 17:42:49 [INFO]   Partition   : /data/partitions_10_iid_ppo_exp11.json
+fl_client_07_exp11val  | 17:42:49 [INFO]   Data root   : /data
+fl_client_07_exp11val  | 17:42:49 [INFO]   Experiment  : exp11_ppo_bf16_int8_val
+fl_client_07_exp11val  | 17:42:49 [INFO]   Quant mode  : adaptive
+fl_client_07_exp11val  | 17:42:49 [INFO]   Lowp dtype  : fp16
+fl_client_07_exp11val  | 17:42:49 [INFO]   INT8 impl   : static
+fl_client_07_exp11val  | 17:42:49 [INFO]   INT8 backend: auto
+fl_client_07_exp11val  | 17:42:49 [INFO]   QAT scope   : full
+fl_client_07_exp11val  | 17:42:49 [INFO]   Train idx   : 100 samples
+fl_client_07_exp11val  | 17:42:49 [INFO]   Eval idx    : 1000 samples
+fl_client_07_exp11val  | 17:42:49 [INFO]   Profile     : weak (cpu=0.5, mem=512MB)
+fl_client_00_exp11val  | 17:42:49 [INFO] [Client 0] Connecting to server:8080 (attempt 1/20) ...
+fl_server_exp11val     | 17:42:49 [INFO] src.rl.runtime_controller: [PPOController] initialized (n_clients=10, obs_dim=73, n_steps=2, batch_size=2)
+fl_server_exp11val     | 17:42:49 [INFO] server_main: [Server] Mode: ADAPTIVE (strategy-side PPO runtime)
+fl_server_exp11val     | 17:42:49 [INFO] server_main: [Server] Listening on 0.0.0.0:8080, waiting for 10 clients
+fl_client_01_exp11val  | 17:42:49 [WARNING] [Client 1] Server not ready (attempt 1/20). Retrying in 5.0s ...
+fl_client_02_exp11val  | 17:42:49 [INFO] ============================================================
+fl_client_02_exp11val  | 17:42:49 [INFO]   FL PPO Paper — Flower gRPC Client (ID=2)
+fl_client_02_exp11val  | 17:42:49 [INFO] ============================================================
+fl_client_02_exp11val  | 17:42:49 [INFO]   Server      : server:8080
+fl_client_02_exp11val  | 17:42:49 [INFO]   Config      : experiments/exp11_ppo_bf16_int8/config_validation.yaml
+fl_client_02_exp11val  | 17:42:49 [INFO]   Partition   : /data/partitions_10_iid_ppo_exp11.json
+fl_client_02_exp11val  | 17:42:49 [INFO]   Data root   : /data
+fl_client_02_exp11val  | 17:42:49 [INFO]   Experiment  : exp11_ppo_bf16_int8_val
+fl_client_02_exp11val  | 17:42:49 [INFO]   Quant mode  : adaptive
+fl_client_02_exp11val  | 17:42:49 [INFO]   Lowp dtype  : fp16
+fl_client_02_exp11val  | 17:42:49 [INFO]   INT8 impl   : static
+fl_client_02_exp11val  | 17:42:49 [INFO]   INT8 backend: auto
+fl_client_02_exp11val  | 17:42:49 [INFO]   QAT scope   : full
+fl_client_02_exp11val  | 17:42:49 [INFO]   Train idx   : 100 samples
+fl_client_02_exp11val  | 17:42:49 [INFO]   Eval idx    : 1000 samples
+fl_client_02_exp11val  | 17:42:49 [INFO]   Profile     : medium (cpu=1.0, mem=1024MB)
+fl_client_07_exp11val  | 17:42:49 [INFO] [Client 7] Connecting to server:8080 (attempt 1/20) ...
+fl_client_02_exp11val  | 17:42:49 [INFO] [Client 2] Connecting to server:8080 (attempt 1/20) ...
+fl_client_00_exp11val  | 17:42:49 [WARNING] [Client 0] Server not ready (attempt 1/20). Retrying in 5.0s ...
+fl_server_exp11val     | 17:42:49 [INFO] src.fl.strategy: [Strategy] round=1 ADAPTIVE PPO decisions: [{'client_id': 0, 'action': 0, 'quant_bits': 0, 'transport_dtype': 'skip'}, {'client_id': 1, 'action': 0, 'quant_bits': 0, 'transport_dtype': 'skip'}, {'client_id': 2, 'action': 1, 'quant_bits': 32, 'transport_dtype': 'fp32'}, {'client_id': 3, 'action': 0, 'quant_bits': 0, 'transport_dtype': 'skip'}, {'client_id': 4, 'action': 0, 'quant_bits': 0, 'transport_dtype': 'skip'}, {'client_id': 5, 'action': 0, 'quant_bits': 0, 'transport_dtype': 'skip'}, {'client_id': 6, 'action': 0, 'quant_bits': 0, 'transport_dtype': 'skip'}, {'client_id': 7, 'action': 3, 'quant_bits': 16, 'transport_dtype': 'int8'}, {'client_id': 8, 'action': 0, 'quant_bits': 0, 'transport_dtype': 'skip'}, {'client_id': 9, 'action': 0, 'quant_bits': 0, 'transport_dtype': 'skip'}]
+fl_client_02_exp11val  | 17:42:49 [INFO] [Client 2] round=1 quant_bits=32 requested_precision=fp32 n_train=100 int8_impl=static int8_backend=auto transport_override=fp32 policy_action=1
+fl_client_07_exp11val  | 17:42:49 [INFO] [Client 7] round=1 quant_bits=16 requested_precision=fp16 n_train=100 int8_impl=static int8_backend=auto transport_override=int8 policy_action=3
+fl_client_05_exp11val  | 17:42:49 [INFO] ============================================================
+fl_client_05_exp11val  | 17:42:49 [INFO]   FL PPO Paper — Flower gRPC Client (ID=5)
+fl_client_05_exp11val  | 17:42:49 [INFO] ============================================================
+fl_client_05_exp11val  | 17:42:49 [INFO]   Server      : server:8080
+fl_client_05_exp11val  | 17:42:49 [INFO]   Config      : experiments/exp11_ppo_bf16_int8/config_validation.yaml
+fl_client_05_exp11val  | 17:42:49 [INFO]   Partition   : /data/partitions_10_iid_ppo_exp11.json
+fl_client_05_exp11val  | 17:42:49 [INFO]   Data root   : /data
+fl_client_05_exp11val  | 17:42:49 [INFO]   Experiment  : exp11_ppo_bf16_int8_val
+fl_client_05_exp11val  | 17:42:49 [INFO]   Quant mode  : adaptive
+fl_client_05_exp11val  | 17:42:49 [INFO]   Lowp dtype  : fp16
+fl_client_05_exp11val  | 17:42:49 [INFO]   INT8 impl   : static
+fl_client_05_exp11val  | 17:42:49 [INFO]   INT8 backend: auto
+fl_client_05_exp11val  | 17:42:49 [INFO]   QAT scope   : full
+fl_client_05_exp11val  | 17:42:49 [INFO]   Train idx   : 100 samples
+fl_client_05_exp11val  | 17:42:49 [INFO]   Eval idx    : 1000 samples
+fl_client_05_exp11val  | 17:42:49 [INFO]   Profile     : medium (cpu=1.0, mem=1024MB)
+fl_client_05_exp11val  | 17:42:49 [INFO] [Client 5] Connecting to server:8080 (attempt 1/20) ...
+fl_client_06_exp11val  | 17:42:49 [INFO] ============================================================
+fl_client_06_exp11val  | 17:42:49 [INFO]   FL PPO Paper — Flower gRPC Client (ID=6)
+fl_client_06_exp11val  | 17:42:49 [INFO] ============================================================
+fl_client_06_exp11val  | 17:42:49 [INFO]   Server      : server:8080
+fl_client_06_exp11val  | 17:42:49 [INFO]   Config      : experiments/exp11_ppo_bf16_int8/config_validation.yaml
+fl_client_06_exp11val  | 17:42:49 [INFO]   Partition   : /data/partitions_10_iid_ppo_exp11.json
+fl_client_06_exp11val  | 17:42:49 [INFO]   Data root   : /data
+fl_client_06_exp11val  | 17:42:49 [INFO]   Experiment  : exp11_ppo_bf16_int8_val
+fl_client_06_exp11val  | 17:42:49 [INFO]   Quant mode  : adaptive
+fl_client_06_exp11val  | 17:42:49 [INFO]   Lowp dtype  : fp16
+fl_client_06_exp11val  | 17:42:49 [INFO]   INT8 impl   : static
+fl_client_06_exp11val  | 17:42:49 [INFO]   INT8 backend: auto
+fl_client_06_exp11val  | 17:42:49 [INFO]   QAT scope   : full
+fl_client_06_exp11val  | 17:42:49 [INFO]   Train idx   : 100 samples
+fl_client_06_exp11val  | 17:42:49 [INFO]   Eval idx    : 1000 samples
+fl_client_06_exp11val  | 17:42:49 [INFO]   Profile     : weak (cpu=0.5, mem=512MB)
+fl_client_02_exp11val  | Files already downloaded and verified
+fl_client_07_exp11val  | Files already downloaded and verified
+fl_client_06_exp11val  | 17:42:49 [INFO] [Client 6] Connecting to server:8080 (attempt 1/20) ...
+fl_client_08_exp11val  | 17:42:49 [INFO] ============================================================
+fl_client_08_exp11val  | 17:42:49 [INFO]   FL PPO Paper — Flower gRPC Client (ID=8)
+fl_client_08_exp11val  | 17:42:49 [INFO] ============================================================
+fl_client_08_exp11val  | 17:42:49 [INFO]   Server      : server:8080
+fl_client_08_exp11val  | 17:42:49 [INFO]   Config      : experiments/exp11_ppo_bf16_int8/config_validation.yaml
+fl_client_08_exp11val  | 17:42:49 [INFO]   Partition   : /data/partitions_10_iid_ppo_exp11.json
+fl_client_08_exp11val  | 17:42:49 [INFO]   Data root   : /data
+fl_client_08_exp11val  | 17:42:49 [INFO]   Experiment  : exp11_ppo_bf16_int8_val
+fl_client_08_exp11val  | 17:42:49 [INFO]   Quant mode  : adaptive
+fl_client_08_exp11val  | 17:42:49 [INFO]   Lowp dtype  : fp16
+fl_client_08_exp11val  | 17:42:49 [INFO]   INT8 impl   : static
+fl_client_08_exp11val  | 17:42:49 [INFO]   INT8 backend: auto
+fl_client_08_exp11val  | 17:42:49 [INFO]   QAT scope   : full
+fl_client_08_exp11val  | 17:42:49 [INFO]   Train idx   : 100 samples
+fl_client_08_exp11val  | 17:42:49 [INFO]   Eval idx    : 1000 samples
+fl_client_08_exp11val  | 17:42:49 [INFO]   Profile     : weak (cpu=0.5, mem=512MB)
+fl_client_08_exp11val  | 17:42:50 [INFO] [Client 8] Connecting to server:8080 (attempt 1/20) ...
+fl_client_03_exp11val  | 17:42:50 [INFO] ============================================================
+fl_client_03_exp11val  | 17:42:50 [INFO]   FL PPO Paper — Flower gRPC Client (ID=3)
+fl_client_03_exp11val  | 17:42:50 [INFO] ============================================================
+fl_client_03_exp11val  | 17:42:50 [INFO]   Server      : server:8080
+fl_client_03_exp11val  | 17:42:50 [INFO]   Config      : experiments/exp11_ppo_bf16_int8/config_validation.yaml
+fl_client_03_exp11val  | 17:42:50 [INFO]   Partition   : /data/partitions_10_iid_ppo_exp11.json
+fl_client_03_exp11val  | 17:42:50 [INFO]   Data root   : /data
+fl_client_03_exp11val  | 17:42:50 [INFO]   Experiment  : exp11_ppo_bf16_int8_val
+fl_client_03_exp11val  | 17:42:50 [INFO]   Quant mode  : adaptive
+fl_client_03_exp11val  | 17:42:50 [INFO]   Lowp dtype  : fp16
+fl_client_03_exp11val  | 17:42:50 [INFO]   INT8 impl   : static
+fl_client_03_exp11val  | 17:42:50 [INFO]   INT8 backend: auto
+fl_client_03_exp11val  | 17:42:50 [INFO]   QAT scope   : full
+fl_client_03_exp11val  | 17:42:50 [INFO]   Train idx   : 100 samples
+fl_client_03_exp11val  | 17:42:50 [INFO]   Eval idx    : 1000 samples
+fl_client_03_exp11val  | 17:42:50 [INFO]   Profile     : medium (cpu=1.0, mem=1024MB)
+fl_client_03_exp11val  | 17:42:50 [INFO] [Client 3] Connecting to server:8080 (attempt 1/20) ...
+fl_client_04_exp11val  | 17:42:50 [INFO] ============================================================
+fl_client_04_exp11val  | 17:42:50 [INFO]   FL PPO Paper — Flower gRPC Client (ID=4)
+fl_client_04_exp11val  | 17:42:50 [INFO] ============================================================
+fl_client_04_exp11val  | 17:42:50 [INFO]   Server      : server:8080
+fl_client_04_exp11val  | 17:42:50 [INFO]   Config      : experiments/exp11_ppo_bf16_int8/config_validation.yaml
+fl_client_04_exp11val  | 17:42:50 [INFO]   Partition   : /data/partitions_10_iid_ppo_exp11.json
+fl_client_04_exp11val  | 17:42:50 [INFO]   Data root   : /data
+fl_client_04_exp11val  | 17:42:50 [INFO]   Experiment  : exp11_ppo_bf16_int8_val
+fl_client_04_exp11val  | 17:42:50 [INFO]   Quant mode  : adaptive
+fl_client_04_exp11val  | 17:42:50 [INFO]   Lowp dtype  : fp16
+fl_client_04_exp11val  | 17:42:50 [INFO]   INT8 impl   : static
+fl_client_04_exp11val  | 17:42:50 [INFO]   INT8 backend: auto
+fl_client_04_exp11val  | 17:42:50 [INFO]   QAT scope   : full
+fl_client_04_exp11val  | 17:42:50 [INFO]   Train idx   : 100 samples
+fl_client_04_exp11val  | 17:42:50 [INFO]   Eval idx    : 1000 samples
+fl_client_04_exp11val  | 17:42:50 [INFO]   Profile     : medium (cpu=1.0, mem=1024MB)
+fl_client_04_exp11val  | 17:42:50 [INFO] [Client 4] Connecting to server:8080 (attempt 1/20) ...
+fl_client_02_exp11val  | 17:42:51 [INFO] [Client 2] INT8 postcheck skipped (enabled=False, after_fit=False, probe_client=-1, probe_round=0)
+fl_client_02_exp11val  | 17:42:51 [INFO] [Client 2] fit done: loss=2.3736 time=1.4s requested=fp32 actual=fp32 train_precision=fp32 transport=delta_fp32:fp32 int8_postcheck=not_attempted qat_scope=n/a
+fl_client_01_exp11val  | 17:42:54 [INFO] [Client 1] Connecting to server:8080 (attempt 2/20) ...
+fl_client_09_exp11val  | 17:42:54 [INFO] ============================================================
+fl_client_09_exp11val  | 17:42:54 [INFO]   FL PPO Paper — Flower gRPC Client (ID=9)
+fl_client_09_exp11val  | 17:42:54 [INFO] ============================================================
+fl_client_09_exp11val  | 17:42:54 [INFO]   Server      : server:8080
+fl_client_09_exp11val  | 17:42:54 [INFO]   Config      : experiments/exp11_ppo_bf16_int8/config_validation.yaml
+fl_client_09_exp11val  | 17:42:54 [INFO]   Partition   : /data/partitions_10_iid_ppo_exp11.json
+fl_client_09_exp11val  | 17:42:54 [INFO]   Data root   : /data
+fl_client_09_exp11val  | 17:42:54 [INFO]   Experiment  : exp11_ppo_bf16_int8_val
+fl_client_09_exp11val  | 17:42:54 [INFO]   Quant mode  : adaptive
+fl_client_09_exp11val  | 17:42:54 [INFO]   Lowp dtype  : fp16
+fl_client_09_exp11val  | 17:42:54 [INFO]   INT8 impl   : static
+fl_client_09_exp11val  | 17:42:54 [INFO]   INT8 backend: auto
+fl_client_09_exp11val  | 17:42:54 [INFO]   QAT scope   : full
+fl_client_09_exp11val  | 17:42:54 [INFO]   Train idx   : 100 samples
+fl_client_09_exp11val  | 17:42:54 [INFO]   Eval idx    : 1000 samples
+fl_client_09_exp11val  | 17:42:54 [INFO]   Profile     : extreme_weak (cpu=0.25, mem=256MB)
+fl_client_00_exp11val  | 17:42:54 [INFO] [Client 0] Connecting to server:8080 (attempt 2/20) ...
+fl_client_09_exp11val  | 17:42:54 [INFO] [Client 9] Connecting to server:8080 (attempt 1/20) ...
+fl_client_07_exp11val  | 17:42:56 [INFO] [Client 7] INT8 postcheck skipped (enabled=False, after_fit=False, probe_client=-1, probe_round=0)
+fl_client_07_exp11val  | 17:42:56 [INFO] [Client 7] fit done: loss=2.3725 time=5.7s requested=fp16 actual=fp16 train_precision=fp16 transport=delta_int8:int8 int8_postcheck=not_attempted qat_scope=n/a
+fl_server_exp11val     | 17:42:59 [INFO] src.fl.strategy: [Strategy] round=1 BN recalibration: bn_layers=52 batches=500
+fl_server_exp11val     | 17:43:02 [INFO] src.fl.strategy: [Strategy] round=1 global_acc=0.0970 delta=+0.0000 dropout_frac=0.00
+fl_server_exp11val     | 17:43:02 [INFO] src.fl.strategy: [Strategy] round=1 PPO reward=-6.30300 update_applied=0 updates_total=0
+fl_server_exp11val     | 17:43:02 [INFO] src.fl.strategy: [Strategy] Written log: /outputs/exp11_ppo_bf16_int8/metrics/run_20260627_174248/round_001.json
+fl_client_06_exp11val  | Files already downloaded and verified
+fl_client_03_exp11val  | Files already downloaded and verified
+fl_client_07_exp11val  | Files already downloaded and verified
+fl_client_04_exp11val  | Files already downloaded and verified
+fl_client_02_exp11val  | Files already downloaded and verified
+fl_client_08_exp11val  | Files already downloaded and verified
+fl_client_01_exp11val  | Files already downloaded and verified
+fl_client_00_exp11val  | Files already downloaded and verified
+fl_client_05_exp11val  | Files already downloaded and verified
+fl_client_09_exp11val  | Files already downloaded and verified
+fl_client_01_exp11val  | 17:43:05 [INFO] [Client 1] evaluate: loss=2.3201 acc=0.0920
+fl_client_00_exp11val  | 17:43:06 [INFO] [Client 0] evaluate: loss=2.3159 acc=0.1010
+fl_client_06_exp11val  | 17:43:06 [INFO] [Client 6] evaluate: loss=2.3116 acc=0.1060
+fl_client_03_exp11val  | 17:43:06 [INFO] [Client 3] evaluate: loss=2.3146 acc=0.0910
+fl_client_07_exp11val  | 17:43:06 [INFO] [Client 7] evaluate: loss=2.3109 acc=0.1060
+fl_client_04_exp11val  | 17:43:06 [INFO] [Client 4] evaluate: loss=2.3149 acc=0.1010
+fl_client_02_exp11val  | 17:43:07 [INFO] [Client 2] evaluate: loss=2.3196 acc=0.1050
+fl_client_05_exp11val  | 17:43:07 [INFO] [Client 5] evaluate: loss=2.3198 acc=0.0930
+fl_client_08_exp11val  | 17:43:07 [INFO] [Client 8] evaluate: loss=2.3167 acc=0.1040
+fl_client_09_exp11val  | 17:43:15 [INFO] [Client 9] evaluate: loss=2.3042 acc=0.1080
+fl_server_exp11val     | 17:43:15 [INFO] src.fl.strategy: [Strategy] round=1 client_agg_accuracy=0.1007
+fl_server_exp11val     | WARNING flwr 2026-06-27 17:43:15,319 | fedavg.py:281 | No evaluate_metrics_aggregation_fn provided
+fl_server_exp11val     | 17:43:15 [WARNING] flwr: No evaluate_metrics_aggregation_fn provided
+fl_client_09_exp11val  | 17:43:15 [INFO] [Client 9] Disconnected from server. Done.
+fl_client_04_exp11val  | 17:43:15 [INFO] [Client 4] Disconnected from server. Done.
+fl_client_00_exp11val  | 17:43:15 [INFO] [Client 0] Disconnected from server. Done.
+fl_client_01_exp11val  | 17:43:15 [INFO] [Client 1] Disconnected from server. Done.
+fl_client_05_exp11val  | 17:43:15 [INFO] [Client 5] Disconnected from server. Done.
+fl_client_03_exp11val  | 17:43:15 [INFO] [Client 3] Disconnected from server. Done.
+fl_client_08_exp11val  | 17:43:15 [INFO] [Client 8] Disconnected from server. Done.
+fl_client_02_exp11val  | 17:43:15 [INFO] [Client 2] Disconnected from server. Done.
+fl_client_06_exp11val  | 17:43:15 [INFO] [Client 6] Disconnected from server. Done.
+fl_client_07_exp11val  | 17:43:15 [INFO] [Client 7] Disconnected from server. Done.
+fl_server_exp11val     | 17:43:15 [INFO] server_main: [Server] Summary written: /outputs/exp11_ppo_bf16_int8/metrics/run_20260627_174248/summary.json
+fl_server_exp11val     | 17:43:15 [INFO] server_main: [Server] Rounds completed: 1/1
+fl_server_exp11val     | 17:43:15 [INFO] server_main: [Server] Done.
+[Kfl_client_01_exp11val exited with code 0
+[Kfl_client_00_exp11val exited with code 0
+[Kfl_client_08_exp11val exited with code 0
+[Kfl_client_06_exp11val exited with code 0
+[Kfl_client_03_exp11val exited with code 0
+[Kfl_client_07_exp11val exited with code 0
+[Kfl_client_05_exp11val exited with code 0
+[Kfl_client_04_exp11val exited with code 0
+[Kfl_client_02_exp11val exited with code 0
+[Kfl_server_exp11val exited with code 0
+[Kfl_client_09_exp11val exited with code 0
