@@ -386,10 +386,6 @@ class FedAvgQuant(FedAvg):
         aggregation_input_dtype_after_decode: Dict[str, str] = {}
         transport_tensor_count: Dict[str, int] = {}
         train_losses: List[float] = []
-        fit_requested_clients = sorted(
-            self._last_fit_quant_assignment.keys(),
-            key=lambda cid: int(cid),
-        )
         selected_ids_int: set[int] = set()
         failed_ids_int: set[int] = set()
         used_ids: set[int] = set()
@@ -589,26 +585,6 @@ class FedAvgQuant(FedAvg):
                     }
                 )
             elif isinstance(f, BaseException):
-                unresolved_failed_ids = self._infer_unresolved_failed_client_ids(
-                    selected_ids_int=selected_ids_int,
-                    failed_ids_int=failed_ids_int,
-                )
-                if unresolved_failed_ids:
-                    err_type = type(f).__name__
-                    err_msg = str(f)
-                    for cid_int in unresolved_failed_ids:
-                        failed_ids_int.add(cid_int)
-                        dropout_set.add(str(cid_int))
-                        self.dropout_tracker.record(cid_int, dropped=True)
-                        fit_failures_log.append(
-                            {
-                                "client_id": str(cid_int),
-                                "stage": "fit",
-                                "error_type": err_type,
-                                "error_message": err_msg[:500],
-                            }
-                        )
-                    continue
                 fit_failures_log.append(
                     {
                         "client_id": None,
@@ -626,11 +602,6 @@ class FedAvgQuant(FedAvg):
 
         dropout_client_ids = sorted(dropout_set)
         dropout_fraction = len(dropout_set) / max(1, len(attempted_ids))
-        fit_completed_clients = sorted(selected_clients, key=lambda cid: int(cid))
-        fit_failed_clients = sorted(
-            [str(cid_int) for cid_int in failed_ids_int],
-            key=lambda cid: int(cid),
-        )
 
         # 3. Global model update + (optional) BN recalibration + server evaluation
         set_parameters(self.global_model, params_ndarrays)
@@ -737,9 +708,6 @@ class FedAvgQuant(FedAvg):
         round_log = {
             "round": server_round,
             "selected_clients": selected_clients,
-            "fit_requested_clients": fit_requested_clients,
-            "fit_completed_clients": fit_completed_clients,
-            "fit_failed_clients": fit_failed_clients,
             "fit_quant_assignment_used": fit_assignment_used,
             "fit_transport_assignment_used": self._last_fit_transport_assignment,
             "fit_proxy_to_client_id": self._last_fit_proxy_map,
@@ -814,20 +782,6 @@ class FedAvgQuant(FedAvg):
         client_manager: ClientManager,
     ) -> List[Tuple[ClientProxy, EvaluateIns]]:
         """Evaluate ALL registered clients (standard FedAvg behaviour)."""
-        if self.cfg.quantization.mode == "adaptive":
-            clients = list(dict(client_manager.all()).values())
-            if not clients:
-                log.warning(
-                    "[Strategy] round=%d adaptive evaluate skipped: no available clients",
-                    server_round,
-                )
-                return []
-            log.info(
-                "[Strategy] round=%d adaptive evaluate: clients=%d",
-                server_round,
-                len(clients),
-            )
-            return [(client, EvaluateIns(parameters, {})) for client in clients]
         return super().configure_evaluate(server_round, parameters, client_manager)
 
     def aggregate_evaluate(
@@ -1227,29 +1181,6 @@ class FedAvgQuant(FedAvg):
         if 0 <= cid_int < self.cfg.clients.count:
             return cid_int
         return None
-
-    def _infer_unresolved_failed_client_ids(
-        self,
-        selected_ids_int: set[int],
-        failed_ids_int: set[int],
-    ) -> List[int]:
-        """
-        Infer failed logical client IDs for framework failures without a proxy.
-
-        Flower can report transport-level failures such as GrpcBridgeClosed as a
-        bare exception, which carries no client proxy. In adaptive/mixed modes,
-        the previous configure_fit snapshot identifies the clients that were
-        instructed; any instructed client missing from successful and known
-        failed IDs is the best available attribution for that failure.
-        """
-        requested_ids: List[int] = []
-        for raw_cid in self._last_fit_quant_assignment.keys():
-            cid_int = self._parse_logical_cid(raw_cid)
-            if cid_int is not None:
-                requested_ids.append(cid_int)
-
-        known_ids = selected_ids_int | failed_ids_int
-        return sorted(cid for cid in requested_ids if cid not in known_ids)
 
     def _resolve_logical_client_id(
         self,
