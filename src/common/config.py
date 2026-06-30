@@ -309,6 +309,48 @@ class RLConfig:
 
 
 @dataclass
+class StrategyConfig:
+    name: str = "fedavg_quant"         # fedavg_quant | accuracy_guarded
+    target_selected_clients: int = 6
+    warmup_rounds: int = 3
+    recovery_patience: int = 2
+    cooldown_rounds: int = 2
+    ema_alpha: float = 0.4
+    slow_time_multiplier: float = 1.5
+    min_success_rate_for_int8_transport: float = 0.8
+    max_decode_failures_for_int8: int = 0
+    max_fallbacks_for_bf16: int = 1
+
+    def __post_init__(self):
+        self.name = str(self.name).strip().lower()
+        if self.name not in ("fedavg_quant", "accuracy_guarded"):
+            raise ValueError(
+                "strategy.name must be 'fedavg_quant' or 'accuracy_guarded', "
+                f"got: {self.name}"
+            )
+        if self.target_selected_clients < 1:
+            raise ValueError("strategy.target_selected_clients must be >= 1")
+        if self.warmup_rounds < 0:
+            raise ValueError("strategy.warmup_rounds must be >= 0")
+        if self.recovery_patience < 1:
+            raise ValueError("strategy.recovery_patience must be >= 1")
+        if self.cooldown_rounds < 0:
+            raise ValueError("strategy.cooldown_rounds must be >= 0")
+        if not (0.0 < self.ema_alpha <= 1.0):
+            raise ValueError("strategy.ema_alpha must be in (0,1]")
+        if self.slow_time_multiplier <= 0.0:
+            raise ValueError("strategy.slow_time_multiplier must be > 0")
+        if not (0.0 <= self.min_success_rate_for_int8_transport <= 1.0):
+            raise ValueError(
+                "strategy.min_success_rate_for_int8_transport must be in [0,1]"
+            )
+        if self.max_decode_failures_for_int8 < 0:
+            raise ValueError("strategy.max_decode_failures_for_int8 must be >= 0")
+        if self.max_fallbacks_for_bf16 < 0:
+            raise ValueError("strategy.max_fallbacks_for_bf16 must be >= 0")
+
+
+@dataclass
 class LoggingConfig:
     level: str = "info"
     metrics_dir: str = "outputs/metrics"
@@ -326,6 +368,7 @@ class Config:
     pruning: PruningConfig
     fl: FLConfig
     rl: RLConfig
+    strategy: StrategyConfig
     logging: LoggingConfig
 
     @property
@@ -537,6 +580,26 @@ def load_config(path: str) -> Config:
         learning_rate=float(rl_raw.get("learning_rate", 3e-4)),
     )
 
+    strategy_raw = raw.get("strategy", {})
+    strategy = StrategyConfig(
+        name=str(strategy_raw.get("name", "fedavg_quant")),
+        target_selected_clients=int(strategy_raw.get("target_selected_clients", 6)),
+        warmup_rounds=int(strategy_raw.get("warmup_rounds", 3)),
+        recovery_patience=int(strategy_raw.get("recovery_patience", 2)),
+        cooldown_rounds=int(strategy_raw.get("cooldown_rounds", 2)),
+        ema_alpha=float(strategy_raw.get("ema_alpha", 0.4)),
+        slow_time_multiplier=float(strategy_raw.get("slow_time_multiplier", 1.5)),
+        min_success_rate_for_int8_transport=float(
+            strategy_raw.get("min_success_rate_for_int8_transport", 0.8)
+        ),
+        max_decode_failures_for_int8=int(
+            strategy_raw.get("max_decode_failures_for_int8", 0)
+        ),
+        max_fallbacks_for_bf16=int(
+            strategy_raw.get("max_fallbacks_for_bf16", 1)
+        ),
+    )
+
     log_raw = raw.get("logging", {})
     logging_cfg = LoggingConfig(
         level=str(log_raw.get("level", "info")),
@@ -552,6 +615,7 @@ def load_config(path: str) -> Config:
         pruning=pruning,
         fl=fl,
         rl=rl,
+        strategy=strategy,
         logging=logging_cfg,
     )
 

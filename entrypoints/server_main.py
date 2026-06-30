@@ -51,6 +51,7 @@ from src.models.mobilenetv2 import get_model, get_parameters
 from src.data.cifar import get_server_test_loader
 from src.heterogeneity.dropout import DropoutTracker
 from src.fl.strategy import FedAvgQuant
+from src.fl.accuracy_guarded_strategy import AccuracyGuardedFedAvgQuant
 
 logging.basicConfig(
     level=logging.INFO,
@@ -119,7 +120,12 @@ def _build_strategy(
     init_model = get_model(freeze_features=cfg.fl.freeze_features)
     initial_parameters = ndarrays_to_parameters(get_parameters(init_model))
 
-    return FedAvgQuant(
+    strategy_cls = (
+        AccuracyGuardedFedAvgQuant
+        if cfg.strategy.name == "accuracy_guarded"
+        else FedAvgQuant
+    )
+    return strategy_cls(
         server_test_loader=server_test_loader,
         dropout_tracker=dropout_tracker,
         cfg=cfg,
@@ -152,6 +158,7 @@ def main() -> None:
     log.info(f"  Rounds      : {n_rounds}")
     log.info(f"  Clients     : {cfg.n_clients}")
     log.info(f"  Quant mode  : {cfg.quantization.mode}")
+    log.info(f"  Strategy    : {cfg.strategy.name}")
     log.info(f"  Lowp dtype  : {cfg.quantization.lowp_dtype}")
     log.info(f"  INT8 impl   : {cfg.quantization.int8_impl}")
     log.info(f"  INT8 backend: {cfg.quantization.int8_backend}")
@@ -207,6 +214,7 @@ def main() -> None:
         "rounds_completed": len(json_logs),
         "n_clients": cfg.n_clients,
         "quantization_mode": cfg.quantization.mode,
+        "strategy": cfg.strategy.name,
         "int8_impl": cfg.quantization.int8_impl,
         "qat_scope": cfg.quantization.qat_scope,
         "partition_file": PARTITION_FILE,

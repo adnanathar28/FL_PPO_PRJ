@@ -1,0 +1,322 @@
+name: fl_ppo_exp12_val
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.server
+    image: fl_ppo_server:latest
+    container_name: fl_server_exp12val
+    hostname: server
+    environment:
+      CONFIG_PATH: experiments/exp12_accuracy_guarded_adaptive/config_validation.yaml
+      PARTITION_FILE: /data/partitions_10_iid.json
+      DATA_ROOT: /data
+      SERVER_PORT: '8080'
+      OUTPUTS_DIR: /outputs/exp12_accuracy_guarded_adaptive
+      NUM_ROUNDS: '3'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    ports:
+    - 8080:8080
+    volumes:
+    - ../data:/data:ro
+    - ../outputs:/outputs
+    - ../experiments:/app/experiments:ro
+    networks:
+    - fl_exp12val_net
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 3072m
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - echo healthy
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  client_00:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: fl_ppo_client:latest
+    container_name: fl_client_00_exp12val
+    environment:
+      CLIENT_ID: '0'
+      SERVER_ADDR: server:8080
+      CONFIG_PATH: experiments/exp12_accuracy_guarded_adaptive/config_validation.yaml
+      PARTITION_FILE: /data/partitions_10_iid.json
+      DATA_ROOT: /data
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+    - ../data:/data:ro
+    - ../experiments:/app/experiments:ro
+    networks:
+    - fl_exp12val_net
+    depends_on:
+    - server
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2560m
+    restart: 'no'
+  client_01:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: fl_ppo_client:latest
+    container_name: fl_client_01_exp12val
+    environment:
+      CLIENT_ID: '1'
+      SERVER_ADDR: server:8080
+      CONFIG_PATH: experiments/exp12_accuracy_guarded_adaptive/config_validation.yaml
+      PARTITION_FILE: /data/partitions_10_iid.json
+      DATA_ROOT: /data
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+    - ../data:/data:ro
+    - ../experiments:/app/experiments:ro
+    networks:
+    - fl_exp12val_net
+    depends_on:
+    - server
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2560m
+    restart: 'no'
+  client_02:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: fl_ppo_client:latest
+    container_name: fl_client_02_exp12val
+    environment:
+      CLIENT_ID: '2'
+      SERVER_ADDR: server:8080
+      CONFIG_PATH: experiments/exp12_accuracy_guarded_adaptive/config_validation.yaml
+      PARTITION_FILE: /data/partitions_10_iid.json
+      DATA_ROOT: /data
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+    - ../data:/data:ro
+    - ../experiments:/app/experiments:ro
+    networks:
+    - fl_exp12val_net
+    depends_on:
+    - server
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 1536m
+    restart: 'no'
+  client_03:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: fl_ppo_client:latest
+    container_name: fl_client_03_exp12val
+    environment:
+      CLIENT_ID: '3'
+      SERVER_ADDR: server:8080
+      CONFIG_PATH: experiments/exp12_accuracy_guarded_adaptive/config_validation.yaml
+      PARTITION_FILE: /data/partitions_10_iid.json
+      DATA_ROOT: /data
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+    - ../data:/data:ro
+    - ../experiments:/app/experiments:ro
+    networks:
+    - fl_exp12val_net
+    depends_on:
+    - server
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 1536m
+    restart: 'no'
+  client_04:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: fl_ppo_client:latest
+    container_name: fl_client_04_exp12val
+    environment:
+      CLIENT_ID: '4'
+      SERVER_ADDR: server:8080
+      CONFIG_PATH: experiments/exp12_accuracy_guarded_adaptive/config_validation.yaml
+      PARTITION_FILE: /data/partitions_10_iid.json
+      DATA_ROOT: /data
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+    - ../data:/data:ro
+    - ../experiments:/app/experiments:ro
+    networks:
+    - fl_exp12val_net
+    depends_on:
+    - server
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 1536m
+    restart: 'no'
+  client_05:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: fl_ppo_client:latest
+    container_name: fl_client_05_exp12val
+    environment:
+      CLIENT_ID: '5'
+      SERVER_ADDR: server:8080
+      CONFIG_PATH: experiments/exp12_accuracy_guarded_adaptive/config_validation.yaml
+      PARTITION_FILE: /data/partitions_10_iid.json
+      DATA_ROOT: /data
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+    - ../data:/data:ro
+    - ../experiments:/app/experiments:ro
+    networks:
+    - fl_exp12val_net
+    depends_on:
+    - server
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 1536m
+    restart: 'no'
+  client_06:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: fl_ppo_client:latest
+    container_name: fl_client_06_exp12val
+    environment:
+      CLIENT_ID: '6'
+      SERVER_ADDR: server:8080
+      CONFIG_PATH: experiments/exp12_accuracy_guarded_adaptive/config_validation.yaml
+      PARTITION_FILE: /data/partitions_10_iid.json
+      DATA_ROOT: /data
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+    - ../data:/data:ro
+    - ../experiments:/app/experiments:ro
+    networks:
+    - fl_exp12val_net
+    depends_on:
+    - server
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 1024m
+    restart: 'no'
+  client_07:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: fl_ppo_client:latest
+    container_name: fl_client_07_exp12val
+    environment:
+      CLIENT_ID: '7'
+      SERVER_ADDR: server:8080
+      CONFIG_PATH: experiments/exp12_accuracy_guarded_adaptive/config_validation.yaml
+      PARTITION_FILE: /data/partitions_10_iid.json
+      DATA_ROOT: /data
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+    - ../data:/data:ro
+    - ../experiments:/app/experiments:ro
+    networks:
+    - fl_exp12val_net
+    depends_on:
+    - server
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 1024m
+    restart: 'no'
+  client_08:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: fl_ppo_client:latest
+    container_name: fl_client_08_exp12val
+    environment:
+      CLIENT_ID: '8'
+      SERVER_ADDR: server:8080
+      CONFIG_PATH: experiments/exp12_accuracy_guarded_adaptive/config_validation.yaml
+      PARTITION_FILE: /data/partitions_10_iid.json
+      DATA_ROOT: /data
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+    - ../data:/data:ro
+    - ../experiments:/app/experiments:ro
+    networks:
+    - fl_exp12val_net
+    depends_on:
+    - server
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 1024m
+    restart: 'no'
+  client_09:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: fl_ppo_client:latest
+    container_name: fl_client_09_exp12val
+    environment:
+      CLIENT_ID: '9'
+      SERVER_ADDR: server:8080
+      CONFIG_PATH: experiments/exp12_accuracy_guarded_adaptive/config_validation.yaml
+      PARTITION_FILE: /data/partitions_10_iid.json
+      DATA_ROOT: /data
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+    - ../data:/data:ro
+    - ../experiments:/app/experiments:ro
+    networks:
+    - fl_exp12val_net
+    depends_on:
+    - server
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 768m
+    restart: 'no'
+networks:
+  fl_exp12val_net:
+    driver: bridge

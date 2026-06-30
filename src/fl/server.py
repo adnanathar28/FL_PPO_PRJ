@@ -43,6 +43,7 @@ from src.data.partitioner import build_partitions
 from src.heterogeneity.dropout import DropoutTracker
 from src.fl.client import FlowerClient
 from src.fl.strategy import FedAvgQuant
+from src.fl.accuracy_guarded_strategy import AccuracyGuardedFedAvgQuant
 
 # ─── Logging ──────────────────────────────────────────────────────────────────
 
@@ -286,7 +287,12 @@ def main(config_path: str) -> None:
 
     dropout_tracker = DropoutTracker(n_clients=cfg.clients.count)
 
-    strategy = FedAvgQuant(
+    strategy_cls = (
+        AccuracyGuardedFedAvgQuant
+        if cfg.strategy.name == "accuracy_guarded"
+        else FedAvgQuant
+    )
+    strategy = strategy_cls(
         server_test_loader=server_test_loader,
         dropout_tracker=dropout_tracker,
         cfg=cfg,
@@ -341,6 +347,7 @@ def main(config_path: str) -> None:
         "rounds_completed": len(json_logs),
         "n_clients": cfg.clients.count,
         "quantization_mode": cfg.quantization.mode,
+        "strategy": cfg.strategy.name,
     }
     with open(output_dir / "run_summary.json", "w") as f:
         json.dump(summary, f, indent=2)
