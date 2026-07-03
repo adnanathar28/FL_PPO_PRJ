@@ -300,7 +300,7 @@ class AccuracyGuardedFedAvgQuant(FedAvgQuant):
         if server_round <= int(self.cfg.strategy.warmup_rounds):
             return 32 if profile == "strong" else 16
         if self.guard_state.recovery_mode:
-            return 32 if profile in ("strong", "medium") else 16
+            return 32
         return 32 if profile == "strong" and state.success_rate >= 0.95 else 16
 
     def _assign_transport(self, cid: int, server_round: int) -> str:
@@ -329,9 +329,24 @@ class AccuracyGuardedFedAvgQuant(FedAvgQuant):
         metrics_by_cid: Dict[int, Dict[str, Scalar]],
     ) -> None:
         round_log = self.last_round_log or {}
-        selected = {int(cid) for cid in round_log.get("fit_requested_clients", [])}
-        completed = {int(cid) for cid in round_log.get("fit_completed_clients", [])}
-        failed = {int(cid) for cid in round_log.get("fit_failed_clients", [])}
+        selected_raw = round_log.get(
+            "fit_requested_clients",
+            round_log.get("selected_clients", []),
+        )
+        completed_raw = round_log.get(
+            "fit_completed_clients",
+            round_log.get("selected_clients", []),
+        )
+        failed_raw = round_log.get("fit_failed_clients", [])
+        if not failed_raw:
+            failed_raw = [
+                item.get("client_id")
+                for item in round_log.get("fit_failures", [])
+                if isinstance(item, dict) and item.get("client_id") is not None
+            ]
+        selected = {int(cid) for cid in selected_raw}
+        completed = {int(cid) for cid in completed_raw}
+        failed = {int(cid) for cid in failed_raw}
         dropped = {int(cid) for cid in round_log.get("dropout_clients", [])}
 
         for state in self.client_runtime.values():

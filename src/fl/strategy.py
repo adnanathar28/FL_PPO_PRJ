@@ -602,6 +602,19 @@ class FedAvgQuant(FedAvg):
 
         dropout_client_ids = sorted(dropout_set)
         dropout_fraction = len(dropout_set) / max(1, len(attempted_ids))
+        fit_requested_clients = sorted(
+            self._last_fit_quant_assignment.keys(),
+            key=lambda cid: int(cid),
+        )
+        fit_completed_clients = sorted(
+            str(cid_int)
+            for cid_int in selected_ids_int
+            if str(cid_int) not in dropout_set
+        )
+        fit_failed_clients = sorted(
+            {str(cid_int) for cid_int in failed_ids_int} | set(dropout_client_ids),
+            key=lambda cid: int(cid),
+        )
 
         # 3. Global model update + (optional) BN recalibration + server evaluation
         set_parameters(self.global_model, params_ndarrays)
@@ -708,6 +721,9 @@ class FedAvgQuant(FedAvg):
         round_log = {
             "round": server_round,
             "selected_clients": selected_clients,
+            "fit_requested_clients": fit_requested_clients,
+            "fit_completed_clients": fit_completed_clients,
+            "fit_failed_clients": fit_failed_clients,
             "fit_quant_assignment_used": fit_assignment_used,
             "fit_transport_assignment_used": self._last_fit_transport_assignment,
             "fit_proxy_to_client_id": self._last_fit_proxy_map,

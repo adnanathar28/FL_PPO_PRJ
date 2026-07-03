@@ -40,7 +40,7 @@ quantization:
 
 strategy:
   name: "accuracy_guarded"
-  target_selected_clients: 6
+  target_selected_clients: 8
   warmup_rounds: 3
   recovery_patience: 2
   cooldown_rounds: 2
