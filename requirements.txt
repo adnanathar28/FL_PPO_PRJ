@@ -7,10 +7,10 @@
 flwr==1.7.0
 
 # ── Deep Learning (CPU-only PyTorch to save RAM) ─────────────────────────────
-# Install PyTorch CPU wheels explicitly; torchvision must match torch version.
-# Note: torch+cpu wheel is ~200 MB vs. ~2 GB for CUDA. Critical for this VM.
-torch==2.2.2+cpu
-torchvision==0.17.2+cpu
+# Install PyTorch CPU wheels explicitly in Docker with the PyTorch CPU index;
+# torchvision must match torch version.
+torch==2.2.2
+torchvision==0.17.2
 --extra-index-url https://download.pytorch.org/whl/cpu
 
 # ── Reinforcement Learning ────────────────────────────────────────────────────

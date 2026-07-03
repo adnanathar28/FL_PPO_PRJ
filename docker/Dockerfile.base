@@ -17,6 +17,8 @@ FROM python:3.11-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgomp1 \
     curl \
+    gcc \
+    python3-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # ── Python environment ────────────────────────────────────────────────────────
@@ -28,9 +30,9 @@ RUN pip install --no-cache-dir --upgrade pip
 # Install PyTorch CPU-only FIRST (large download; cached as separate layer)
 # Pinned to exact version from SPEC.md §11
 RUN pip install --no-cache-dir \
-    torch==2.2.2+cpu \
-    torchvision==0.17.2+cpu \
-    --extra-index-url https://download.pytorch.org/whl/cpu
+    --index-url https://download.pytorch.org/whl/cpu \
+    torch==2.2.2 \
+    torchvision==0.17.2
 
 # Install all other requirements (after torch layer is cached)
 COPY requirements.txt .

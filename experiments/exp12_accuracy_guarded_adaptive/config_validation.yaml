@@ -40,13 +40,13 @@ quantization:
 
 strategy:
   name: "accuracy_guarded"
-  target_selected_clients: 8
+  target_selected_clients: 9
   warmup_rounds: 1
   recovery_patience: 2
   cooldown_rounds: 2
   ema_alpha: 0.4
   slow_time_multiplier: 1.5
-  min_success_rate_for_int8_transport: 0.8
+  min_success_rate_for_int8_transport: 0.9
   max_decode_failures_for_int8: 0
   max_fallbacks_for_bf16: 1
 
