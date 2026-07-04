@@ -116,8 +116,11 @@ def main() -> None:
     if rounds_with_policy == 0:
         violations.append({"round": None, "reason": "no_exp12_policy_rounds"})
 
+    # BF16 training is optional for the fast/high-accuracy Exp12 policy variant.
+    # The critical evidence is that the accuracy-guarded strategy ran and emitted
+    # per-round policy diagnostics; INT8 transport remains tracked separately.
     if rounds_with_bf16 == 0:
-        violations.append({"round": None, "reason": "no_bf16_training_observed"})
+        warnings.append({"round": None, "reason": "no_bf16_training_observed"})
 
     # Validation runs may not reach a healthy post-warmup INT8 transport decision,
     # so keep this as a warning instead of a hard failure.

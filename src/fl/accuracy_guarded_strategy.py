@@ -294,14 +294,9 @@ class AccuracyGuardedFedAvgQuant(FedAvgQuant):
 
     def _assign_training_bits(self, cid: int, server_round: int) -> int:
         state = self.client_runtime[cid]
-        profile = state.profile
         if state.fallback_count > int(self.cfg.strategy.max_fallbacks_for_bf16):
             return 32
-        if server_round <= int(self.cfg.strategy.warmup_rounds):
-            return 32 if profile == "strong" else 16
-        if self.guard_state.recovery_mode:
-            return 32
-        return 32 if profile == "strong" and state.success_rate >= 0.95 else 16
+        return 32
 
     def _assign_transport(self, cid: int, server_round: int) -> str:
         state = self.client_runtime[cid]

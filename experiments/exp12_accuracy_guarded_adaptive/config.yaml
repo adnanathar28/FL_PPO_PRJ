@@ -51,7 +51,7 @@ strategy:
   max_fallbacks_for_bf16: 1
 
 fl:
-  local_epochs: 2
+  local_epochs: 1
   batch_size: 8
   per_profile_batch:
     strong: 8
@@ -65,7 +65,7 @@ fl:
   momentum: 0.9
   weight_decay: 0.0001
   freeze_features: false
-  min_clients_per_round: 6
+  min_clients_per_round: 9
   aggregate_bn_buffers: false
 
 rl:

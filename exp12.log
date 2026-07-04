@@ -1,0 +1,668 @@
+nohup: ignoring input
+ Image fl_ppo_client:latest Building 
+ Image fl_ppo_client:latest Building 
+ Image fl_ppo_client:latest Building 
+ Image fl_ppo_client:latest Building 
+ Image fl_ppo_client:latest Building 
+ Image fl_ppo_client:latest Building 
+ Image fl_ppo_client:latest Building 
+ Image fl_ppo_client:latest Building 
+ Image fl_ppo_server:latest Building 
+ Image fl_ppo_client:latest Building 
+ Image fl_ppo_client:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 5.02kB done
+#1 DONE 0.0s
+
+#2 [client_06 internal] load build definition from Dockerfile.client
+#2 transferring dockerfile: 2.14kB done
+#2 DONE 0.0s
+
+#3 [client_04 internal] load build definition from Dockerfile.client
+#3 transferring dockerfile: 2.14kB done
+#3 DONE 0.0s
+
+#4 [client_05 internal] load build definition from Dockerfile.client
+#4 transferring dockerfile: 2.14kB done
+#4 DONE 0.0s
+
+#5 [client_09 internal] load build definition from Dockerfile.client
+#5 transferring dockerfile: 2.14kB done
+#5 DONE 0.0s
+
+#6 [server internal] load build definition from Dockerfile.server
+#6 transferring dockerfile: 2.25kB done
+#6 DONE 0.0s
+
+#7 [client_00 internal] load build definition from Dockerfile.client
+#7 transferring dockerfile: 2.14kB done
+#7 DONE 0.0s
+
+#8 [client_08 internal] load build definition from Dockerfile.client
+#8 transferring dockerfile: 2.14kB done
+#8 DONE 0.0s
+
+#9 [client_03 internal] load build definition from Dockerfile.client
+#9 transferring dockerfile: 2.14kB done
+#9 DONE 0.1s
+
+#10 [client_07 internal] load build definition from Dockerfile.client
+#10 transferring dockerfile: 2.14kB 0.0s done
+#10 DONE 0.1s
+
+#11 [client_07 internal] load metadata for docker.io/library/python:3.11-slim
+#11 DONE 0.1s
+
+#12 [client_01 internal] load build definition from Dockerfile.client
+#12 transferring dockerfile: 2.14kB done
+#12 DONE 0.1s
+
+#13 [client_02 internal] load build definition from Dockerfile.client
+#13 transferring dockerfile: 2.14kB done
+#13 DONE 0.1s
+
+#14 [client_02 internal] load .dockerignore
+#14 transferring context: 2B done
+#14 DONE 0.0s
+
+#15 [client_05 internal] load .dockerignore
+#15 transferring context: 2B done
+#15 DONE 0.0s
+
+#16 [client_09 internal] load .dockerignore
+#16 transferring context: 2B done
+#16 DONE 0.0s
+
+#17 [client_07 internal] load .dockerignore
+#17 transferring context: 2B done
+#17 DONE 0.0s
+
+#18 [client_03 internal] load .dockerignore
+#18 transferring context: 2B done
+#18 DONE 0.1s
+
+#19 [client_04  1/10] FROM docker.io/library/python:3.11-slim@sha256:b27df5841f3355e9473f9a516d38a6783b6c8dfeacaf2d14a240f443b368ddb6
+#19 DONE 0.0s
+
+#20 [client_00 internal] load .dockerignore
+#20 transferring context: 2B done
+#20 DONE 0.1s
+
+#21 [client_08 internal] load .dockerignore
+#21 transferring context: 2B done
+#21 DONE 0.1s
+
+#22 [client_06 internal] load .dockerignore
+#22 transferring context: 2B done
+#22 DONE 0.1s
+
+#23 [client_04 internal] load .dockerignore
+#23 transferring context: 2B done
+#23 DONE 0.1s
+
+#24 [client_01 internal] load .dockerignore
+#24 transferring context: 2B done
+#24 DONE 0.1s
+
+#25 [client_02 internal] load build context
+#25 transferring context: 7.74kB done
+#25 DONE 0.0s
+
+#26 [server internal] load .dockerignore
+#26 transferring context: 2B done
+#26 DONE 0.1s
+
+#27 [client_09 internal] load build context
+#27 transferring context: 7.74kB done
+#27 DONE 0.0s
+
+#28 [client_04 internal] load build context
+#28 transferring context: 7.74kB done
+#28 DONE 0.1s
+
+#19 [server  1/10] FROM docker.io/library/python:3.11-slim@sha256:b27df5841f3355e9473f9a516d38a6783b6c8dfeacaf2d14a240f443b368ddb6
+#19 DONE 0.0s
+
+#29 [client_00 internal] load build context
+#29 transferring context: 7.74kB done
+#29 DONE 0.1s
+
+#30 [client_03 internal] load build context
+#30 transferring context: 7.74kB done
+#30 DONE 0.1s
+
+#31 [client_06 internal] load build context
+#31 transferring context: 7.74kB done
+#31 DONE 0.1s
+
+#32 [client_05 internal] load build context
+#32 transferring context: 7.74kB done
+#32 DONE 0.1s
+
+#33 [client_02  6/10] COPY requirements.txt .
+#33 CACHED
+
+#34 [client_02  8/10] COPY src/ /app/src/
+#34 CACHED
+
+#35 [client_02  5/10] RUN pip install --no-cache-dir     --index-url https://download.pytorch.org/whl/cpu     torch==2.2.2     torchvision==0.17.2
+#35 CACHED
+
+#36 [client_02  4/10] RUN pip install --no-cache-dir --upgrade pip
+#36 CACHED
+
+#37 [client_02  9/10] COPY configs/ /app/configs/
+#37 CACHED
+
+#38 [client_02  3/10] WORKDIR /app
+#38 CACHED
+
+#39 [client_02  2/10] RUN apt-get update && apt-get install -y --no-install-recommends     libgomp1     curl     gcc     python3-dev     && rm -rf /var/lib/apt/lists/*
+#39 CACHED
+
+#40 [client_02  7/10] RUN pip install --no-cache-dir -r requirements.txt     --extra-index-url https://download.pytorch.org/whl/cpu
+#40 CACHED
+
+#41 [client_02 10/10] COPY entrypoints/ /app/entrypoints/
+#41 CACHED
+
+#42 [client_01 internal] load build context
+#42 transferring context: 7.74kB done
+#42 DONE 0.1s
+
+#43 [client_08 internal] load build context
+#43 transferring context: 7.74kB done
+#43 DONE 0.1s
+
+#44 [client_07 internal] load build context
+#44 transferring context: 7.74kB done
+#44 DONE 0.1s
+
+#45 [client_02] exporting to image
+#45 exporting layers done
+#45 writing image sha256:a4e6875fba16d22ebdd962db0160b44f60f3937a5a8612f39ffacf7fe0af5199 done
+#45 naming to docker.io/library/fl_ppo_client:latest done
+#45 DONE 0.0s
+
+#46 [client_03] exporting to image
+#46 exporting layers done
+#46 writing image sha256:87ee0ea948ce06ef784e0ed2ac1bed0abe8fdb14580e08d9755ef17988eee6af done
+#46 naming to docker.io/library/fl_ppo_client:latest 0.0s done
+#46 DONE 0.0s
+
+#47 [client_04] exporting to image
+#47 exporting layers done
+#47 writing image sha256:8d4183d6d1841f94515bbec08002a40c18e0b9894f49d2a7de90ac7eadc74a2c done
+#47 naming to docker.io/library/fl_ppo_client:latest 0.0s done
+#47 DONE 0.0s
+
+#48 [server internal] load build context
+#48 transferring context: 321.37kB 0.0s done
+#48 DONE 0.0s
+
+#35 [server  5/10] RUN pip install --no-cache-dir     --index-url https://download.pytorch.org/whl/cpu     torch==2.2.2     torchvision==0.17.2
+#35 CACHED
+
+#39 [server  2/10] RUN apt-get update && apt-get install -y --no-install-recommends     libgomp1     curl     gcc     python3-dev     && rm -rf /var/lib/apt/lists/*
+#39 CACHED
+
+#49 [server  6/11] COPY requirements.txt .
+#49 CACHED
+
+#50 [server  9/11] COPY configs/ /app/configs/
+#50 CACHED
+
+#51 [server 10/11] COPY scripts/ /app/scripts/
+#51 CACHED
+
+#52 [server  7/11] RUN pip install --no-cache-dir -r requirements.txt     --extra-index-url https://download.pytorch.org/whl/cpu
+#52 CACHED
+
+#36 [server  4/10] RUN pip install --no-cache-dir --upgrade pip
+#36 CACHED
+
+#53 [server  8/11] COPY src/ /app/src/
+#53 CACHED
+
+#38 [server  3/10] WORKDIR /app
+#38 CACHED
+
+#54 [server 11/11] COPY entrypoints/ /app/entrypoints/
+#54 CACHED
+
+#55 [client_02] resolving provenance for metadata file
+#55 DONE 0.0s
+
+#56 [client_05] exporting to image
+#56 exporting layers done
+#56 writing image sha256:b9167b34443f23ab95af985bd26c9a7cfacaf1b435b25fb37c5ca28e6476d2df 0.0s done
+#56 naming to docker.io/library/fl_ppo_client:latest 0.0s done
+#56 DONE 0.0s
+
+#57 [client_09] exporting to image
+#57 exporting layers done
+#57 writing image sha256:31a1448c16e9c534bcc5f2a494b709ac54ad87d7e37e40f6cca9bd8d60a2c831 done
+#57 naming to docker.io/library/fl_ppo_client:latest 0.0s done
+#57 DONE 0.0s
+
+#58 [client_00] exporting to image
+#58 exporting layers done
+#58 writing image sha256:de92e8b68e586b1859d28d0fe93f167a33622ecbab8e31335554a60fcede7979 0.0s done
+#58 naming to docker.io/library/fl_ppo_client:latest 0.0s done
+#58 DONE 0.1s
+
+#59 [client_08] exporting to image
+#59 exporting layers done
+#59 writing image sha256:342a97430352a24e31c268506580bc826303ee4eb2c266259b816e0f6a1f0ece 0.0s done
+#59 naming to docker.io/library/fl_ppo_client:latest 0.0s done
+#59 DONE 0.1s
+
+#60 [client_01] exporting to image
+#60 exporting layers done
+#60 writing image sha256:3465499959355b45099b457101f71f1fb8356be5ee48fc1f812ffeae2e3266ab 0.0s done
+#60 naming to docker.io/library/fl_ppo_client:latest 0.0s done
+#60 DONE 0.1s
+
+#61 [client_07] exporting to image
+#61 exporting layers done
+#61 writing image sha256:e06cddb233aa8d3f9762238fb7ca2a1c8b9ec3edbd24164253399a268759a4ff 0.0s done
+#61 naming to docker.io/library/fl_ppo_client:latest 0.0s done
+#61 DONE 0.1s
+
+#62 [server] exporting to image
+#62 exporting layers done
+#62 writing image sha256:38917ff7551000cbd5a432aab42fbe0137b634672d919e35e97e2ee9ac15b38b 0.0s done
+#62 naming to docker.io/library/fl_ppo_server:latest done
+#62 DONE 0.0s
+
+#63 [client_06] exporting to image
+#63 exporting layers done
+#63 writing image sha256:023ebeaefd0592a666971a015c25c61daa0a1fa4a4227a54a3b44e933076cd2b 0.0s done
+#63 naming to docker.io/library/fl_ppo_client:latest 0.0s done
+#63 DONE 0.1s
+
+#64 [client_05] resolving provenance for metadata file
+#64 ...
+
+#65 [client_04] resolving provenance for metadata file
+#65 DONE 0.1s
+
+#66 [client_03] resolving provenance for metadata file
+#66 DONE 0.1s
+
+#67 [client_08] resolving provenance for metadata file
+#67 DONE 0.0s
+
+#68 [client_00] resolving provenance for metadata file
+#68 DONE 0.1s
+
+#69 [client_07] resolving provenance for metadata file
+#69 DONE 0.0s
+
+#70 [client_01] resolving provenance for metadata file
+#70 DONE 0.0s
+
+#71 [server] resolving provenance for metadata file
+#71 DONE 0.1s
+
+#72 [client_09] resolving provenance for metadata file
+#72 DONE 0.1s
+
+#64 [client_05] resolving provenance for metadata file
+#64 DONE 0.1s
+
+#73 [client_06] resolving provenance for metadata file
+#73 DONE 0.0s
+ Image fl_ppo_server:latest Built 
+ Image fl_ppo_client:latest Built 
+ Image fl_ppo_client:latest Built 
+ Image fl_ppo_client:latest Built 
+ Image fl_ppo_client:latest Built 
+ Image fl_ppo_client:latest Built 
+ Image fl_ppo_client:latest Built 
+ Image fl_ppo_client:latest Built 
+ Image fl_ppo_client:latest Built 
+ Image fl_ppo_client:latest Built 
+ Image fl_ppo_client:latest Built 
+ Network fl_ppo_exp12_fl_exp12_net Creating 
+ Network fl_ppo_exp12_fl_exp12_net Created 
+ Container fl_server_exp12 Creating 
+ Container fl_server_exp12 Created 
+ Container fl_client_09_exp12 Creating 
+ Container fl_client_03_exp12 Creating 
+ Container fl_client_02_exp12 Creating 
+ Container fl_client_07_exp12 Creating 
+ Container fl_client_06_exp12 Creating 
+ Container fl_client_08_exp12 Creating 
+ Container fl_client_00_exp12 Creating 
+ Container fl_client_01_exp12 Creating 
+ Container fl_client_04_exp12 Creating 
+ Container fl_client_05_exp12 Creating 
+ Container fl_client_09_exp12 Created 
+ Container fl_client_05_exp12 Created 
+ Container fl_client_08_exp12 Created 
+ Container fl_client_00_exp12 Created 
+ Container fl_client_03_exp12 Created 
+ Container fl_client_02_exp12 Created 
+ Container fl_client_01_exp12 Created 
+ Container fl_client_07_exp12 Created 
+ Container fl_client_04_exp12 Created 
+ Container fl_client_06_exp12 Created 
+Attaching to fl_client_00_exp12, fl_client_01_exp12, fl_client_02_exp12, fl_client_03_exp12, fl_client_04_exp12, fl_client_05_exp12, fl_client_06_exp12, fl_client_07_exp12, fl_client_08_exp12, fl_client_09_exp12, fl_server_exp12
+ Container fl_server_exp12 Starting 
+ Container fl_server_exp12 Started 
+ Container fl_client_08_exp12 Starting 
+ Container fl_client_06_exp12 Starting 
+ Container fl_client_01_exp12 Starting 
+ Container fl_client_00_exp12 Starting 
+ Container fl_client_05_exp12 Starting 
+ Container fl_client_07_exp12 Starting 
+ Container fl_client_04_exp12 Starting 
+ Container fl_client_09_exp12 Starting 
+ Container fl_client_03_exp12 Starting 
+ Container fl_client_02_exp12 Starting 
+ Container fl_client_08_exp12 Started 
+ Container fl_client_04_exp12 Started 
+ Container fl_client_05_exp12 Started 
+ Container fl_client_06_exp12 Started 
+ Container fl_client_01_exp12 Started 
+ Container fl_client_09_exp12 Started 
+ Container fl_client_07_exp12 Started 
+ Container fl_client_00_exp12 Started 
+ Container fl_client_02_exp12 Started 
+ Container fl_client_03_exp12 Started 
+fl_client_01_exp12  | 12:24:46 [INFO] ============================================================
+fl_client_01_exp12  | 12:24:46 [INFO]   FL PPO Paper — Flower gRPC Client (ID=1)
+fl_client_01_exp12  | 12:24:46 [INFO] ============================================================
+fl_client_01_exp12  | 12:24:46 [INFO]   Server      : server:8080
+fl_client_01_exp12  | 12:24:46 [INFO]   Config      : experiments/exp12_accuracy_guarded_adaptive/config.yaml
+fl_client_01_exp12  | 12:24:46 [INFO]   Partition   : /data/partitions_10_iid_heterogeneous_exp12.json
+fl_client_01_exp12  | 12:24:46 [INFO]   Data root   : /data
+fl_client_01_exp12  | 12:24:46 [INFO]   Experiment  : exp12_accuracy_guarded_adaptive
+fl_client_01_exp12  | 12:24:46 [INFO]   Quant mode  : fixed_fp32
+fl_client_01_exp12  | 12:24:46 [INFO]   Lowp dtype  : bf16
+fl_client_01_exp12  | 12:24:46 [INFO]   INT8 impl   : static
+fl_client_01_exp12  | 12:24:46 [INFO]   INT8 backend: auto
+fl_client_01_exp12  | 12:24:46 [INFO]   QAT scope   : full
+fl_client_01_exp12  | 12:24:46 [INFO]   Train idx   : 5000 samples
+fl_client_01_exp12  | 12:24:46 [INFO]   Eval idx    : 1000 samples
+fl_client_01_exp12  | 12:24:46 [INFO]   Profile     : strong (cpu=2.0, mem=2048MB)
+fl_client_08_exp12  | 12:24:47 [INFO] ============================================================
+fl_client_08_exp12  | 12:24:47 [INFO]   FL PPO Paper — Flower gRPC Client (ID=8)
+fl_client_08_exp12  | 12:24:47 [INFO] ============================================================
+fl_client_08_exp12  | 12:24:47 [INFO]   Server      : server:8080
+fl_client_08_exp12  | 12:24:47 [INFO]   Config      : experiments/exp12_accuracy_guarded_adaptive/config.yaml
+fl_client_08_exp12  | 12:24:47 [INFO]   Partition   : /data/partitions_10_iid_heterogeneous_exp12.json
+fl_client_08_exp12  | 12:24:47 [INFO]   Data root   : /data
+fl_client_08_exp12  | 12:24:47 [INFO]   Experiment  : exp12_accuracy_guarded_adaptive
+fl_client_08_exp12  | 12:24:47 [INFO]   Quant mode  : fixed_fp32
+fl_client_08_exp12  | 12:24:47 [INFO]   Lowp dtype  : bf16
+fl_client_08_exp12  | 12:24:47 [INFO]   INT8 impl   : static
+fl_client_08_exp12  | 12:24:47 [INFO]   INT8 backend: auto
+fl_client_08_exp12  | 12:24:47 [INFO]   QAT scope   : full
+fl_client_08_exp12  | 12:24:47 [INFO]   Train idx   : 5000 samples
+fl_client_08_exp12  | 12:24:47 [INFO]   Eval idx    : 1000 samples
+fl_client_08_exp12  | 12:24:47 [INFO]   Profile     : weak (cpu=0.5, mem=512MB)
+fl_client_01_exp12  | 12:24:47 [INFO] [Client 1] Connecting to server:8080 (attempt 1/20) ...
+fl_client_00_exp12  | 12:24:47 [INFO] ============================================================
+fl_client_00_exp12  | 12:24:47 [INFO]   FL PPO Paper — Flower gRPC Client (ID=0)
+fl_client_00_exp12  | 12:24:47 [INFO] ============================================================
+fl_client_00_exp12  | 12:24:47 [INFO]   Server      : server:8080
+fl_client_00_exp12  | 12:24:47 [INFO]   Config      : experiments/exp12_accuracy_guarded_adaptive/config.yaml
+fl_client_00_exp12  | 12:24:47 [INFO]   Partition   : /data/partitions_10_iid_heterogeneous_exp12.json
+fl_client_00_exp12  | 12:24:47 [INFO]   Data root   : /data
+fl_client_00_exp12  | 12:24:47 [INFO]   Experiment  : exp12_accuracy_guarded_adaptive
+fl_client_00_exp12  | 12:24:47 [INFO]   Quant mode  : fixed_fp32
+fl_client_00_exp12  | 12:24:47 [INFO]   Lowp dtype  : bf16
+fl_client_00_exp12  | 12:24:47 [INFO]   INT8 impl   : static
+fl_client_00_exp12  | 12:24:47 [INFO]   INT8 backend: auto
+fl_client_00_exp12  | 12:24:47 [INFO]   QAT scope   : full
+fl_client_00_exp12  | 12:24:47 [INFO]   Train idx   : 5000 samples
+fl_client_00_exp12  | 12:24:47 [INFO]   Eval idx    : 1000 samples
+fl_client_00_exp12  | 12:24:47 [INFO]   Profile     : strong (cpu=2.0, mem=2048MB)
+fl_client_04_exp12  | 12:24:47 [INFO] ============================================================
+fl_client_04_exp12  | 12:24:47 [INFO]   FL PPO Paper — Flower gRPC Client (ID=4)
+fl_client_04_exp12  | 12:24:47 [INFO] ============================================================
+fl_client_04_exp12  | 12:24:47 [INFO]   Server      : server:8080
+fl_client_04_exp12  | 12:24:47 [INFO]   Config      : experiments/exp12_accuracy_guarded_adaptive/config.yaml
+fl_client_04_exp12  | 12:24:47 [INFO]   Partition   : /data/partitions_10_iid_heterogeneous_exp12.json
+fl_client_04_exp12  | 12:24:47 [INFO]   Data root   : /data
+fl_client_04_exp12  | 12:24:47 [INFO]   Experiment  : exp12_accuracy_guarded_adaptive
+fl_client_04_exp12  | 12:24:47 [INFO]   Quant mode  : fixed_fp32
+fl_client_04_exp12  | 12:24:47 [INFO]   Lowp dtype  : bf16
+fl_client_04_exp12  | 12:24:47 [INFO]   INT8 impl   : static
+fl_client_04_exp12  | 12:24:47 [INFO]   INT8 backend: auto
+fl_client_04_exp12  | 12:24:47 [INFO]   QAT scope   : full
+fl_client_04_exp12  | 12:24:47 [INFO]   Train idx   : 5000 samples
+fl_client_04_exp12  | 12:24:47 [INFO]   Eval idx    : 1000 samples
+fl_client_08_exp12  | 12:24:47 [INFO] [Client 8] Connecting to server:8080 (attempt 1/20) ...
+fl_client_04_exp12  | 12:24:47 [INFO]   Profile     : medium (cpu=1.0, mem=1024MB)
+fl_client_01_exp12  | 12:24:47 [WARNING] [Client 1] Server not ready (attempt 1/20). Retrying in 5.0s ...
+fl_client_00_exp12  | 12:24:47 [INFO] [Client 0] Connecting to server:8080 (attempt 1/20) ...
+fl_server_exp12     | 12:24:47 [INFO] server_main: ============================================================
+fl_server_exp12     | 12:24:47 [INFO] server_main:   FL PPO Paper — Flower gRPC Server
+fl_server_exp12     | 12:24:47 [INFO] server_main: ============================================================
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Config      : experiments/exp12_accuracy_guarded_adaptive/config.yaml
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Partition   : /data/partitions_10_iid_heterogeneous_exp12.json
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Port        : 8080
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Outputs dir : /outputs/exp12_accuracy_guarded_adaptive
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Experiment  : exp12_accuracy_guarded_adaptive
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Rounds      : 50
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Clients     : 10
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Quant mode  : fixed_fp32
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Strategy    : accuracy_guarded
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Lowp dtype  : bf16
+fl_server_exp12     | 12:24:47 [INFO] server_main:   INT8 impl   : static
+fl_server_exp12     | 12:24:47 [INFO] server_main:   INT8 backend: auto
+fl_server_exp12     | 12:24:47 [INFO] server_main:   QAT scope   : full
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Output dir  : /outputs/exp12_accuracy_guarded_adaptive/metrics/run_20260704_122447
+fl_server_exp12     | 12:24:47 [INFO] server_main:   Data root   : /data
+fl_client_08_exp12  | 12:24:47 [WARNING] [Client 8] Server not ready (attempt 1/20). Retrying in 5.0s ...
+fl_client_05_exp12  | 12:24:47 [INFO] ============================================================
+fl_client_05_exp12  | 12:24:47 [INFO]   FL PPO Paper — Flower gRPC Client (ID=5)
+fl_client_05_exp12  | 12:24:47 [INFO] ============================================================
+fl_client_05_exp12  | 12:24:47 [INFO]   Server      : server:8080
+fl_client_05_exp12  | 12:24:47 [INFO]   Config      : experiments/exp12_accuracy_guarded_adaptive/config.yaml
+fl_client_05_exp12  | 12:24:47 [INFO]   Partition   : /data/partitions_10_iid_heterogeneous_exp12.json
+fl_client_05_exp12  | 12:24:47 [INFO]   Data root   : /data
+fl_client_05_exp12  | 12:24:47 [INFO]   Experiment  : exp12_accuracy_guarded_adaptive
+fl_client_05_exp12  | 12:24:47 [INFO]   Quant mode  : fixed_fp32
+fl_client_05_exp12  | 12:24:47 [INFO]   Lowp dtype  : bf16
+fl_client_05_exp12  | 12:24:47 [INFO]   INT8 impl   : static
+fl_client_05_exp12  | 12:24:47 [INFO]   INT8 backend: auto
+fl_client_05_exp12  | 12:24:47 [INFO]   QAT scope   : full
+fl_client_05_exp12  | 12:24:47 [INFO]   Train idx   : 5000 samples
+fl_client_05_exp12  | 12:24:47 [INFO]   Eval idx    : 1000 samples
+fl_client_05_exp12  | 12:24:47 [INFO]   Profile     : medium (cpu=1.0, mem=1024MB)
+fl_client_04_exp12  | 12:24:47 [INFO] [Client 4] Connecting to server:8080 (attempt 1/20) ...
+fl_client_00_exp12  | 12:24:47 [WARNING] [Client 0] Server not ready (attempt 1/20). Retrying in 5.0s ...
+fl_client_04_exp12  | 12:24:47 [WARNING] [Client 4] Server not ready (attempt 1/20). Retrying in 5.0s ...
+fl_server_exp12     | Files already downloaded and verified
+fl_client_07_exp12  | 12:24:47 [INFO] ============================================================
+fl_client_07_exp12  | 12:24:47 [INFO]   FL PPO Paper — Flower gRPC Client (ID=7)
+fl_client_07_exp12  | 12:24:47 [INFO] ============================================================
+fl_client_07_exp12  | 12:24:47 [INFO]   Server      : server:8080
+fl_client_07_exp12  | 12:24:47 [INFO]   Config      : experiments/exp12_accuracy_guarded_adaptive/config.yaml
+fl_client_07_exp12  | 12:24:47 [INFO]   Partition   : /data/partitions_10_iid_heterogeneous_exp12.json
+fl_client_07_exp12  | 12:24:47 [INFO]   Data root   : /data
+fl_client_07_exp12  | 12:24:47 [INFO]   Experiment  : exp12_accuracy_guarded_adaptive
+fl_client_07_exp12  | 12:24:47 [INFO]   Quant mode  : fixed_fp32
+fl_client_07_exp12  | 12:24:47 [INFO]   Lowp dtype  : bf16
+fl_client_07_exp12  | 12:24:47 [INFO]   INT8 impl   : static
+fl_client_07_exp12  | 12:24:47 [INFO]   INT8 backend: auto
+fl_client_07_exp12  | 12:24:47 [INFO]   QAT scope   : full
+fl_client_05_exp12  | 12:24:47 [INFO] [Client 5] Connecting to server:8080 (attempt 1/20) ...
+fl_client_07_exp12  | 12:24:47 [INFO]   Train idx   : 5000 samples
+fl_client_07_exp12  | 12:24:47 [INFO]   Eval idx    : 1000 samples
+fl_client_05_exp12  | 12:24:47 [WARNING] [Client 5] Server not ready (attempt 1/20). Retrying in 5.0s ...
+fl_client_07_exp12  | 12:24:47 [INFO]   Profile     : weak (cpu=0.5, mem=512MB)
+fl_client_02_exp12  | 12:24:48 [INFO] ============================================================
+fl_client_02_exp12  | 12:24:48 [INFO]   FL PPO Paper — Flower gRPC Client (ID=2)
+fl_client_02_exp12  | 12:24:48 [INFO] ============================================================
+fl_client_02_exp12  | 12:24:48 [INFO]   Server      : server:8080
+fl_client_02_exp12  | 12:24:48 [INFO]   Config      : experiments/exp12_accuracy_guarded_adaptive/config.yaml
+fl_client_02_exp12  | 12:24:48 [INFO]   Partition   : /data/partitions_10_iid_heterogeneous_exp12.json
+fl_client_02_exp12  | 12:24:48 [INFO]   Data root   : /data
+fl_client_02_exp12  | 12:24:48 [INFO]   Experiment  : exp12_accuracy_guarded_adaptive
+fl_client_02_exp12  | 12:24:48 [INFO]   Quant mode  : fixed_fp32
+fl_client_02_exp12  | 12:24:48 [INFO]   Lowp dtype  : bf16
+fl_client_02_exp12  | 12:24:48 [INFO]   INT8 impl   : static
+fl_client_02_exp12  | 12:24:48 [INFO]   INT8 backend: auto
+fl_client_02_exp12  | 12:24:48 [INFO]   QAT scope   : full
+fl_client_02_exp12  | 12:24:48 [INFO]   Train idx   : 5000 samples
+fl_client_02_exp12  | 12:24:48 [INFO]   Eval idx    : 1000 samples
+fl_client_02_exp12  | 12:24:48 [INFO]   Profile     : medium (cpu=1.0, mem=1024MB)
+fl_client_06_exp12  | 12:24:48 [INFO] ============================================================
+fl_client_06_exp12  | 12:24:48 [INFO]   FL PPO Paper — Flower gRPC Client (ID=6)
+fl_client_06_exp12  | 12:24:48 [INFO] ============================================================
+fl_client_06_exp12  | 12:24:48 [INFO]   Server      : server:8080
+fl_client_06_exp12  | 12:24:48 [INFO]   Config      : experiments/exp12_accuracy_guarded_adaptive/config.yaml
+fl_client_06_exp12  | 12:24:48 [INFO]   Partition   : /data/partitions_10_iid_heterogeneous_exp12.json
+fl_client_06_exp12  | 12:24:48 [INFO]   Data root   : /data
+fl_client_06_exp12  | 12:24:48 [INFO]   Experiment  : exp12_accuracy_guarded_adaptive
+fl_client_06_exp12  | 12:24:48 [INFO]   Quant mode  : fixed_fp32
+fl_client_06_exp12  | 12:24:48 [INFO]   Lowp dtype  : bf16
+fl_client_06_exp12  | 12:24:48 [INFO]   INT8 impl   : static
+fl_client_06_exp12  | 12:24:48 [INFO]   INT8 backend: auto
+fl_client_06_exp12  | 12:24:48 [INFO]   QAT scope   : full
+fl_client_06_exp12  | 12:24:48 [INFO]   Train idx   : 5000 samples
+fl_client_06_exp12  | 12:24:48 [INFO]   Eval idx    : 1000 samples
+fl_client_06_exp12  | 12:24:48 [INFO]   Profile     : weak (cpu=0.5, mem=512MB)
+fl_client_07_exp12  | 12:24:48 [INFO] [Client 7] Connecting to server:8080 (attempt 1/20) ...
+fl_client_07_exp12  | Exception in thread 12:24:48 [WARNING] [Client 7] Server not ready (attempt 1/20). Retrying in 5.0s ...
+fl_client_07_exp12  | Thread-1 (_run):
+fl_client_07_exp12  | Traceback (most recent call last):
+fl_client_07_exp12  |   File "/usr/local/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
+fl_client_07_exp12  |     self.run()
+fl_client_07_exp12  |   File "/usr/local/lib/python3.11/threading.py", line 982, in run
+fl_client_07_exp12  |     self._target(*self._args, **self._kwargs)
+fl_client_07_exp12  |   File "src/python/grpcio/grpc/_cython/_cygrpc/thread.pyx.pxi", line 53, in grpc._cython.cygrpc._run_with_context._run
+fl_client_07_exp12  |   File "/usr/local/lib/python3.11/site-packages/grpc/_channel.py", line 1905, in _poll_connectivity
+fl_client_07_exp12  |     event = channel.watch_connectivity_state(
+fl_client_07_exp12  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fl_client_07_exp12  |   File "src/python/grpcio/grpc/_cython/_cygrpc/channel.pyx.pxi", line 561, in grpc._cython.cygrpc.Channel.watch_connectivity_state
+fl_client_07_exp12  |   File "src/python/grpcio/grpc/_cython/_cygrpc/channel.pyx.pxi", line 427, in grpc._cython.cygrpc._watch_connectivity_state
+fl_client_07_exp12  |   File "src/python/grpcio/grpc/_cython/_cygrpc/channel.pyx.pxi", line 435, in grpc._cython.cygrpc._watch_connectivity_state
+fl_client_07_exp12  | ValueError: Cannot monitor channel state: Channel closed!
+fl_server_exp12     | 12:24:48 [INFO] server_main:   Server test : 1000 samples
+fl_client_02_exp12  | 12:24:48 [INFO] [Client 2] Connecting to server:8080 (attempt 1/20) ...
+fl_client_06_exp12  | 12:24:48 [INFO] [Client 6] Connecting to server:8080 (attempt 1/20) ...
+fl_client_02_exp12  | 12:24:48 [WARNING] [Client 2] Server not ready (attempt 1/20). Retrying in 5.0s ...
+fl_server_exp12     | 12:24:48 [INFO] server_main: [Server] Mode: FIXED (fixed_fp32)
+fl_server_exp12     | 12:24:48 [INFO] server_main: [Server] Listening on 0.0.0.0:8080, waiting for 10 clients
+fl_client_03_exp12  | 12:24:48 [INFO] ============================================================
+fl_client_03_exp12  | 12:24:48 [INFO]   FL PPO Paper — Flower gRPC Client (ID=3)
+fl_client_03_exp12  | 12:24:48 [INFO] ============================================================
+fl_client_03_exp12  | 12:24:48 [INFO]   Server      : server:8080
+fl_client_03_exp12  | 12:24:48 [INFO]   Config      : experiments/exp12_accuracy_guarded_adaptive/config.yaml
+fl_client_03_exp12  | 12:24:48 [INFO]   Partition   : /data/partitions_10_iid_heterogeneous_exp12.json
+fl_client_03_exp12  | 12:24:48 [INFO]   Data root   : /data
+fl_client_03_exp12  | 12:24:48 [INFO]   Experiment  : exp12_accuracy_guarded_adaptive
+fl_client_03_exp12  | 12:24:48 [INFO]   Quant mode  : fixed_fp32
+fl_client_03_exp12  | 12:24:48 [INFO]   Lowp dtype  : bf16
+fl_client_03_exp12  | 12:24:48 [INFO]   INT8 impl   : static
+fl_client_03_exp12  | 12:24:48 [INFO]   INT8 backend: auto
+fl_client_03_exp12  | 12:24:48 [INFO]   QAT scope   : full
+fl_client_03_exp12  | 12:24:48 [INFO]   Train idx   : 5000 samples
+fl_client_03_exp12  | 12:24:48 [INFO]   Eval idx    : 1000 samples
+fl_client_03_exp12  | 12:24:48 [INFO]   Profile     : medium (cpu=1.0, mem=1024MB)
+fl_client_06_exp12  | 12:24:48 [WARNING] [Client 6] Server not ready (attempt 1/20). Retrying in 5.0s ...
+fl_client_03_exp12  | 12:24:48 [INFO] [Client 3] Connecting to server:8080 (attempt 1/20) ...
+fl_client_01_exp12  | 12:24:52 [INFO] [Client 1] Connecting to server:8080 (attempt 2/20) ...
+fl_client_08_exp12  | 12:24:52 [INFO] [Client 8] Connecting to server:8080 (attempt 2/20) ...
+fl_client_00_exp12  | 12:24:52 [INFO] [Client 0] Connecting to server:8080 (attempt 2/20) ...
+fl_client_04_exp12  | 12:24:52 [INFO] [Client 4] Connecting to server:8080 (attempt 2/20) ...
+fl_client_05_exp12  | 12:24:52 [INFO] [Client 5] Connecting to server:8080 (attempt 2/20) ...
+fl_client_07_exp12  | 12:24:53 [INFO] [Client 7] Connecting to server:8080 (attempt 2/20) ...
+fl_client_02_exp12  | 12:24:53 [INFO] [Client 2] Connecting to server:8080 (attempt 2/20) ...
+fl_client_06_exp12  | 12:24:53 [INFO] [Client 6] Connecting to server:8080 (attempt 2/20) ...
+fl_server_exp12     | 12:24:53 [INFO] src.fl.accuracy_guarded_strategy: [Exp12] round=1 selected=['0', '1', '2', '3', '4', '5', '6', '7', '8'] recovery=0 policy=[{'client_id': 0, 'score': 2.0, 'selected': 1, 'quant_bits': 32, 'transport_dtype': 'fp32', 'recovery_mode': 0, 'cooldown_remaining': 0, 'success_rate': 1.0}, {'client_id': 1, 'score': 2.0, 'selected': 1, 'quant_bits': 32, 'transport_dtype': 'fp32', 'recovery_mode': 0, 'cooldown_remaining': 0, 'success_rate': 1.0}, {'client_id': 2, 'score': 1.8, 'selected': 1, 'quant_bits': 16, 'transport_dtype': 'fp32', 'recovery_mode': 0, 'cooldown_remaining': 0, 'success_rate': 1.0}, {'client_id': 3, 'score': 1.8, 'selected': 1, 'quant_bits': 16, 'transport_dtype': 'fp32', 'recovery_mode': 0, 'cooldown_remaining': 0, 'success_rate': 1.0}, {'client_id': 4, 'score': 1.8, 'selected': 1, 'quant_bits': 16, 'transport_dtype': 'fp32', 'recovery_mode': 0, 'cooldown_remaining': 0, 'success_rate': 1.0}, {'client_id': 5, 'score': 1.8, 'selected': 1, 'quant_bits': 16, 'transport_dtype': 'fp32', 'recovery_mode': 0, 'cooldown_remaining': 0, 'success_rate': 1.0}, {'client_id': 6, 'score': 1.55, 'selected': 1, 'quant_bits': 16, 'transport_dtype': 'fp32', 'recovery_mode': 0, 'cooldown_remaining': 0, 'success_rate': 1.0}, {'client_id': 7, 'score': 1.55, 'selected': 1, 'quant_bits': 16, 'transport_dtype': 'fp32', 'recovery_mode': 0, 'cooldown_remaining': 0, 'success_rate': 1.0}, {'client_id': 8, 'score': 1.55, 'selected': 1, 'quant_bits': 16, 'transport_dtype': 'fp32', 'recovery_mode': 0, 'cooldown_remaining': 0, 'success_rate': 1.0}]
+fl_client_00_exp12  | 12:24:53 [INFO] [Client 0] round=1 quant_bits=32 requested_precision=fp32 n_train=5000 int8_impl=static int8_backend=auto transport_override=fp32 policy_action=1
+fl_client_01_exp12  | 12:24:53 [INFO] [Client 1] round=1 quant_bits=32 requested_precision=fp32 n_train=5000 int8_impl=static int8_backend=auto transport_override=fp32 policy_action=1
+fl_client_03_exp12  | 12:24:53 [INFO] [Client 3] round=1 quant_bits=16 requested_precision=bf16 n_train=5000 int8_impl=static int8_backend=auto transport_override=fp32 policy_action=2
+fl_client_02_exp12  | 12:24:53 [INFO] [Client 2] round=1 quant_bits=16 requested_precision=bf16 n_train=5000 int8_impl=static int8_backend=auto transport_override=fp32 policy_action=2
+fl_client_05_exp12  | 12:24:54 [INFO] [Client 5] round=1 quant_bits=16 requested_precision=bf16 n_train=5000 int8_impl=static int8_backend=auto transport_override=fp32 policy_action=2
+fl_client_04_exp12  | 12:24:54 [INFO] [Client 4] round=1 quant_bits=16 requested_precision=bf16 n_train=5000 int8_impl=static int8_backend=auto transport_override=fp32 policy_action=2
+fl_client_07_exp12  | 12:24:54 [INFO] [Client 7] round=1 quant_bits=16 requested_precision=bf16 n_train=5000 int8_impl=static int8_backend=auto transport_override=fp32 policy_action=2
+fl_client_06_exp12  | 12:24:54 [INFO] [Client 6] round=1 quant_bits=16 requested_precision=bf16 n_train=5000 int8_impl=static int8_backend=auto transport_override=fp32 policy_action=2
+fl_client_00_exp12  | Files already downloaded and verified
+fl_client_08_exp12  | 12:24:54 [INFO] [Client 8] round=1 quant_bits=16 requested_precision=bf16 n_train=5000 int8_impl=static int8_backend=auto transport_override=fp32 policy_action=2
+fl_client_01_exp12  | Files already downloaded and verified
+fl_client_03_exp12  | Files already downloaded and verified
+fl_client_02_exp12  | Files already downloaded and verified
+fl_client_05_exp12  | Files already downloaded and verified
+fl_client_04_exp12  | Files already downloaded and verified
+fl_client_07_exp12  | Files already downloaded and verified
+fl_client_06_exp12  | Files already downloaded and verified
+fl_client_08_exp12  | Files already downloaded and verified
+fl_client_09_exp12  | 12:24:54 [INFO] ============================================================
+fl_client_09_exp12  | 12:24:54 [INFO]   FL PPO Paper — Flower gRPC Client (ID=9)
+fl_client_09_exp12  | 12:24:54 [INFO] ============================================================
+fl_client_09_exp12  | 12:24:54 [INFO]   Server      : server:8080
+fl_client_09_exp12  | 12:24:54 [INFO]   Config      : experiments/exp12_accuracy_guarded_adaptive/config.yaml
+fl_client_09_exp12  | 12:24:54 [INFO]   Partition   : /data/partitions_10_iid_heterogeneous_exp12.json
+fl_client_09_exp12  | 12:24:54 [INFO]   Data root   : /data
+fl_client_09_exp12  | 12:24:54 [INFO]   Experiment  : exp12_accuracy_guarded_adaptive
+fl_client_09_exp12  | 12:24:54 [INFO]   Quant mode  : fixed_fp32
+fl_client_09_exp12  | 12:24:54 [INFO]   Lowp dtype  : bf16
+fl_client_09_exp12  | 12:24:54 [INFO]   INT8 impl   : static
+fl_client_09_exp12  | 12:24:54 [INFO]   INT8 backend: auto
+fl_client_09_exp12  | 12:24:54 [INFO]   QAT scope   : full
+fl_client_09_exp12  | 12:24:54 [INFO]   Train idx   : 5000 samples
+fl_client_09_exp12  | 12:24:54 [INFO]   Eval idx    : 1000 samples
+fl_client_09_exp12  | 12:24:54 [INFO]   Profile     : extreme_weak (cpu=0.25, mem=256MB)
+fl_client_09_exp12  | 12:24:55 [INFO] [Client 9] Connecting to server:8080 (attempt 1/20) ...
+fl_client_01_exp12  | 12:44:51 [INFO] [Client 1] INT8 postcheck skipped (enabled=False, after_fit=False, probe_client=-1, probe_round=0)
+fl_client_01_exp12  | 12:44:51 [INFO] [Client 1] fit done: loss=2.2004 time=1196.8s requested=fp32 actual=fp32 train_precision=fp32 transport=delta_fp32:fp32 int8_postcheck=not_attempted qat_scope=n/a
+fl_client_00_exp12  | 12:44:54 [INFO] [Client 0] INT8 postcheck skipped (enabled=False, after_fit=False, probe_client=-1, probe_round=0)
+fl_client_00_exp12  | 12:44:54 [INFO] [Client 0] fit done: loss=2.1877 time=1199.7s requested=fp32 actual=fp32 train_precision=fp32 transport=delta_fp32:fp32 int8_postcheck=not_attempted qat_scope=n/a
+fl_server_exp12     | 14:17:41 [ERROR] grpc._server: Exception iterating responses: 
+fl_server_exp12     | Traceback (most recent call last):
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/grpc/_server.py", line 652, in _take_response_from_response_iterator
+fl_server_exp12     |     return next(response_iterator), True
+fl_server_exp12     |            ^^^^^^^^^^^^^^^^^^^^^^^
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/flwr/server/fleet/grpc_bidi/flower_service_servicer.py", line 113, in Join
+fl_server_exp12     |     ins_wrapper: InsWrapper = next(ins_wrapper_iterator)
+fl_server_exp12     |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/flwr/server/fleet/grpc_bidi/grpc_bridge.py", line 165, in ins_wrapper_iterator
+fl_server_exp12     |     self._raise_if_closed()
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/flwr/server/fleet/grpc_bidi/grpc_bridge.py", line 81, in _raise_if_closed
+fl_server_exp12     |     raise GrpcBridgeClosed()
+fl_server_exp12     | flwr.server.fleet.grpc_bidi.grpc_bridge.GrpcBridgeClosed
+fl_server_exp12     | 14:17:41 [ERROR] grpc._server: Exception iterating responses: 
+fl_server_exp12     | Traceback (most recent call last):
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/grpc/_server.py", line 652, in _take_response_from_response_iterator
+fl_server_exp12     |     return next(response_iterator), True
+fl_server_exp12     |            ^^^^^^^^^^^^^^^^^^^^^^^
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/flwr/server/fleet/grpc_bidi/flower_service_servicer.py", line 113, in Join
+fl_server_exp12     |     ins_wrapper: InsWrapper = next(ins_wrapper_iterator)
+fl_server_exp12     |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/flwr/server/fleet/grpc_bidi/grpc_bridge.py", line 165, in ins_wrapper_iterator
+fl_server_exp12     |     self._raise_if_closed()
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/flwr/server/fleet/grpc_bidi/grpc_bridge.py", line 81, in _raise_if_closed
+fl_server_exp12     |     raise GrpcBridgeClosed()
+fl_server_exp12     | flwr.server.fleet.grpc_bidi.grpc_bridge.GrpcBridgeClosed
+fl_server_exp12     | 14:17:41 [ERROR] grpc._server: Exception iterating responses: 
+fl_server_exp12     | Traceback (most recent call last):
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/grpc/_server.py", line 652, in _take_response_from_response_iterator
+fl_server_exp12     |     return next(response_iterator), True
+fl_server_exp12     |            ^^^^^^^^^^^^^^^^^^^^^^^
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/flwr/server/fleet/grpc_bidi/flower_service_servicer.py", line 113, in Join
+fl_server_exp12     |     ins_wrapper: InsWrapper = next(ins_wrapper_iterator)
+fl_server_exp12     |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/flwr/server/fleet/grpc_bidi/grpc_bridge.py", line 165, in ins_wrapper_iterator
+fl_server_exp12     |     self._raise_if_closed()
+fl_server_exp12     |   File "/usr/local/lib/python3.11/site-packages/flwr/server/fleet/grpc_bidi/grpc_bridge.py", line 81, in _raise_if_closed
+fl_server_exp12     |     raise GrpcBridgeClosed()
+fl_server_exp12     | flwr.server.fleet.grpc_bidi.grpc_bridge.GrpcBridgeClosed
+[Kfl_client_09_exp12 exited with code 137
+[Kfl_client_02_exp12 exited with code 137
+[Kfl_client_04_exp12 exited with code 137
+[Kfl_client_06_exp12 exited with code 137
+[Kfl_client_00_exp12 exited with code 137
+[Kfl_client_05_exp12 exited with code 137
+[Kfl_client_07_exp12 exited with code 137
+[Kfl_client_08_exp12 exited with code 137
+[Kfl_client_03_exp12 exited with code 137
+[Kfl_client_01_exp12 exited with code 137
+[Kfl_server_exp12 exited with code 137

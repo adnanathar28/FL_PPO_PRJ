@@ -22,7 +22,7 @@ data:
   dataset: "cifar10"
   partition: "iid"
   dirichlet_alpha: 0.1
-  reduced_fraction: 0.2
+  reduced_fraction: 0.1
   use_32: false
   eval_fraction: 0.10
   max_eval_samples_per_client: 0
@@ -40,7 +40,7 @@ quantization:
 
 strategy:
   name: "accuracy_guarded"
-  target_selected_clients: 9
+  target_selected_clients: 6
   warmup_rounds: 1
   recovery_patience: 2
   cooldown_rounds: 2
@@ -51,7 +51,7 @@ strategy:
   max_fallbacks_for_bf16: 1
 
 fl:
-  local_epochs: 2
+  local_epochs: 1
   batch_size: 8
   per_profile_batch:
     strong: 8
