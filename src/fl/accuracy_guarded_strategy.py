@@ -218,6 +218,28 @@ class AccuracyGuardedFedAvgQuant(FedAvgQuant):
         except Exception:
             pass
 
+        records = self._client_records_snapshot(client_manager)
+        stable_available = sum(
+            1
+            for logical_id, _, _ in records
+            if self.client_runtime[logical_id].profile in ("strong", "medium")
+        )
+        min_required = max(1, int(self.cfg.fl.min_clients_per_round))
+        if stable_available < min_required:
+            try:
+                client_manager.wait_for(
+                    num_clients=int(self.cfg.clients.count),
+                    timeout=60,
+                )
+            except Exception:
+                pass
+            records = self._client_records_snapshot(client_manager)
+        return records
+
+    def _client_records_snapshot(
+        self,
+        client_manager: ClientManager,
+    ) -> List[Tuple[int, str, ClientProxy]]:
         used_ids: set[int] = set()
         records: List[Tuple[int, str, ClientProxy]] = []
         for proxy_cid, proxy in dict(client_manager.all()).items():
@@ -241,15 +263,22 @@ class AccuracyGuardedFedAvgQuant(FedAvgQuant):
         target = max(min_required, int(self.cfg.strategy.target_selected_clients))
         target = min(target, len(available_ids))
 
-        eligible = [
+        preferred_ids = [
             cid for cid in available_ids
+            if self.client_runtime[cid].profile in ("strong", "medium")
+        ]
+        selection_pool = preferred_ids if len(preferred_ids) >= min_required else available_ids
+        target = min(target, len(selection_pool))
+
+        eligible = [
+            cid for cid in selection_pool
             if self.client_runtime[cid].cooldown_rounds_remaining <= 0
         ]
         if len(eligible) < min_required:
-            eligible = list(available_ids)
+            eligible = list(selection_pool)
 
         if server_round <= int(self.cfg.strategy.warmup_rounds):
-            ranked = sorted(available_ids, key=lambda cid: self._profile_rank(cid), reverse=True)
+            ranked = sorted(selection_pool, key=lambda cid: self._profile_rank(cid), reverse=True)
         else:
             ranked = sorted(
                 eligible,
@@ -261,7 +290,7 @@ class AccuracyGuardedFedAvgQuant(FedAvgQuant):
         if len(selected) < min_required:
             fill = [
                 cid for cid in sorted(
-                    available_ids,
+                    selection_pool,
                     key=lambda c: (scores.get(c, 0.0), -c),
                     reverse=True,
                 )
